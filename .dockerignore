@@ -2,5 +2,9 @@ node_modules
 dist
 .git
 .env
-supabase
+supabase/*
+# The frontend shares the holiday price calendar with create-checkout.
+!supabase/functions/
+supabase/functions/*
+!supabase/functions/_shared/
 *.md
