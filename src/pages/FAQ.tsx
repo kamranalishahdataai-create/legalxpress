@@ -1,4 +1,5 @@
 import { JURISDICTION_NOTICE, CONFIDENTIALITY_NOTICE, MEMBERSHIP_NOTICE } from "@/data/practiceTerms";
+import { E2_MEMBERSHIP_PRICE_NOTE, EB5_MEMBERSHIP_NOTE, ADD_ON_DISCOUNT_NOTE } from "@/data/membershipExtensions";
 import { useState, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Input } from "@/components/ui/input";
@@ -20,9 +21,27 @@ interface FAQ {
 
 const fallbackFAQs: FAQ[] = [
   {
+    id: "immigration-membership",
+    question: "What does the US Business Immigration membership cost?",
+    answer: `${E2_MEMBERSHIP_PRICE_NOTE} ${EB5_MEMBERSHIP_NOTE} Membership connects you with roster lawyers for agreed Canadian-law transaction support; US immigration advice and filings require separately retained US-licensed counsel. Legal-service scope and separate fees are confirmed in writing. No visa outcome is guaranteed.`,
+    category: "Memberships",
+  },
+  {
+    id: "membership-add-ons",
+    question: "Can I add Independent Legal Advice or Process Service to my plan?",
+    answer: ADD_ON_DISCOUNT_NOTE,
+    category: "Memberships",
+  },
+  {
+    id: "business-sred",
+    question: "Where does SR&ED support fit in the memberships?",
+    answer: "SR&ED support is available through Business memberships at member rates. A roster lawyer confirms the legal-service scope and fees in writing; technical narratives, accounting and disbursements are separate. Contracts & Templates and the Case Law Research Tool remain separate informational resources.",
+    category: "Memberships",
+  },
+  {
     id: "1",
     question: "How does the free 30-minute consultation work?",
-    answer: "Your first consultation is completely free for 30 minutes. During this time, we'll discuss your legal matter, understand your needs, and provide initial guidance. You can book online, and we'll send you a Google Meet link. If you need more time after the free consultation, our rates are $375/hour + HST or $200 + HST for an additional 30 minutes. The initial consultation is general guidance; a lawyer-client relationship begins after a conflicts check and written engagement.",
+    answer: "Your first consultation is completely free for 30 minutes. During this time, a roster lawyer discusses your legal matter, understands your needs, and provides initial guidance. You can book online, and we'll send you a Google Meet link. If you need more time after the free consultation, our rates are $375/hour + HST or $200 + HST for an additional 30 minutes. The initial consultation is general guidance; a lawyer-client relationship begins after a conflicts check and written engagement.",
     category: "Consultations",
   },
   {
@@ -34,7 +53,7 @@ const fallbackFAQs: FAQ[] = [
   {
     id: "3",
     question: "How long does incorporation take?",
-    answer: "Federal incorporation in Canada typically takes 1-2 business days once all documents are submitted. Provincial incorporation times vary by province. We'll provide a detailed timeline during your consultation based on your specific situation.",
+    answer: "Federal incorporation in Canada typically takes 1-2 business days once all documents are submitted. Provincial incorporation times vary by province. The roster lawyer will discuss the timeline during your consultation based on your specific situation.",
     category: "Services",
   },
   {
@@ -63,14 +82,14 @@ const fallbackFAQs: FAQ[] = [
   },
   {
     id: "8",
-    question: "What areas of law do you practice?",
-    answer: "Corporate governance, commercial contracts, corporate and procurement litigation support, wills and estate documents, notary and commissioning, and independent legal advice are provided by Shiv Kumar Passi, Lawyer (LSO No. 70089L). Out-of-scope matters, including real estate, are independent referrals.",
+    question: "What areas of law can members access through roster lawyers?",
+    answer: "Corporate governance, commercial contracts, corporate and procurement litigation support, wills and estate documents, notary and commissioning, and independent legal advice are provided by licensed lawyers on the LegalXpress roster. LegalXpress is a membership company, not a law firm. Out-of-scope matters, including real estate, are independent referrals.",
     category: "Services",
   },
   {
     id: "9",
     question: "How do video consultations work?",
-    answer: "All our consultations are conducted via Google Meet for convenience and flexibility. After booking, you'll receive a confirmation email with the meeting link. Simply click the link at your scheduled time, and you'll be connected with our lawyer.",
+    answer: "Consultations with roster lawyers are conducted via Google Meet for convenience and flexibility. After booking, you'll receive a confirmation email with the meeting link. Simply click the link at your scheduled time, and you'll be connected with the roster lawyer for your appointment.",
     category: "Consultations",
   },
   {

@@ -476,10 +476,17 @@ font font {
   .landing-hero-shade {
     background: linear-gradient(90deg, hsl(var(--navy-dark) / 0.96) 0%, hsl(var(--navy-dark) / 0.88) 35%, hsl(var(--navy-dark) / 0.48) 65%, hsl(var(--navy-dark) / 0.08) 100%);
   }
+  .landing-hero-image { animation: landing-hero-fade 500ms ease-out; }
   @media (max-width: 640px) {
     .landing-hero-shade { background: hsl(var(--navy-dark) / 0.78); }
   }
 }
+
+@keyframes landing-hero-fade {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
 
 /* Shared editorial styling for the public website. */
 @layer components {

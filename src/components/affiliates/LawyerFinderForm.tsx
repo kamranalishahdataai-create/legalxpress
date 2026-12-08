@@ -85,7 +85,7 @@ export function LawyerFinderForm({ defaultPracticeArea }: { defaultPracticeArea?
           Request Received!
         </h3>
         <p className="text-muted-foreground font-body max-w-md mx-auto mb-6">
-          We will review whether your request is outside our practice, run a conflicts check and send professional contact details where available. You remain free to choose anyone.
+          We will review available independent referral options and send professional contact details where available. The professional you choose conducts their own conflict check before accepting work. You remain free to choose anyone.
         </p>
         <Button
           variant="outline"

@@ -46,7 +46,7 @@ describe("month-to-month subscriptions", () => {
 
   it("keeps the Contract Library checkout month-to-month", () => {
     const source = readFileSync("src/pages/Checkout.tsx", "utf8");
-    const contracts = source.slice(source.indexOf("contracts: {"), source.indexOf("personal: {"));
+    const contracts = source.slice(source.indexOf("contracts: {"), source.indexOf("essential: {"));
     expect(contracts).toContain('period: "/mo"');
     expect(contracts).not.toMatch(/12-month|Yearly commitment/);
   });

@@ -1,12 +1,12 @@
 import { useState, useCallback, useRef } from "react";
 
-const NARRATOR_SCRIPT = `Welcome to Modern Legal Solutions, your trusted partner for comprehensive legal services across Canada. 
+const NARRATOR_SCRIPT = `Welcome to LegalXpress, a membership company connecting members with independent licensed lawyers at discounted member rates.
 
-We specialize in corporate law, contract drafting, and litigation support, helping businesses navigate complex legal challenges with confidence.
+Members can access roster lawyers for corporate law, contract drafting, and litigation support. Each lawyer confirms the scope and fees separately and is responsible for their own legal services.
 
-Our Case Law Research Tool shows how Canadian courts have decided similar issues, and you can book a consultation with our lawyer to discuss your matter.
+Our Case Law Research Tool shows how Canadian courts have decided similar issues. It provides automated information, not legal advice. You can book a consultation with a roster lawyer to discuss your matter.
 
-Whether you're incorporating a new business, drafting contracts, or facing corporate disputes, we're here to help. Book your free 30-minute consultation today and discover how modern legal solutions can work for you.`;
+Whether you're incorporating a new business, drafting contracts, or facing corporate disputes, explore a membership that fits your needs. Book your free initial 30-minute consultation with a roster lawyer today. LegalXpress is not a law firm, and membership does not create a lawyer-client relationship.`;
 
 export function useNarratorAudio() {
   const [isLoading, setIsLoading] = useState(false);

@@ -44,7 +44,7 @@ export default function AffiliateRequest() {
               )}
             </h1>
             <p className="text-lg text-primary-foreground/80 font-body">
-              Provide a brief description without confidential details. We confirm the available independent referral options after a conflicts check. You remain free to choose any professional.
+              Provide a brief description without confidential details. We confirm the available independent referral options. The professional you choose conducts their own conflict check before accepting work. You remain free to choose any professional.
             </p>
           </div>
         </div>

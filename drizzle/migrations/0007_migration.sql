@@ -1,0 +1,1 @@
+ALTER TABLE public.live_consults ADD COLUMN IF NOT EXISTS deposit_session_id TEXT;

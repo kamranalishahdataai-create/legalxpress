@@ -1,154 +1,280 @@
-import { useState } from "react";
-import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import { HolidayCheckoutNote } from "@/components/membership/HolidayCheckoutNote";
+import { PriceNotice } from "@/components/legal/PracticeNotice";
+import { BILLING_SHORT, BILLING_NOTE } from "@/data/billingTerms";
+import { PROFESSIONAL_REPORTS_PER_MONTH } from "@/data/caseResearch";
+import { PERSONAL_PLAN_FEATURES as PF } from "@/data/personalPlans";
+import { useSearchParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Check, Lock, ArrowLeft, Sparkles, ShieldCheck } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Check, Sparkles, LogIn } from "lucide-react";
+import { LegalDisclaimer } from "@/components/legal/LegalDisclaimer";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
+import { useMembership } from "@/hooks/useMembership";
+import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { planPrice, formatCad, activeHolidayPromotion, HOLIDAY_DISCOUNT_PERCENT } from "@/lib/holidayPromotions";
+import { featuredServices } from "@/data/featuredServices";
 
-// Display metadata for the four subscription tiers. Prices/recurrence are the
-// source of truth in Stripe; this is just what the summary card shows.
-const plans = {
-  essential: {
-    name: "Essential",
-    price: "$4.99",
-    description: "Discounts on core legal services — perfect entry plan",
+// Fixed-price legal services, sold online per the published scope. The
+// member price is verified server-side against an active membership.
+const SERVICE_PRICE_IDS: Record<string, { standard: string; member: string }> = {
+  notary: { standard: "notary_standard", member: "notary_member" },
+  will: { standard: "will_standard", member: "will_member" },
+  "small-claims": { standard: "small_claims_standard", member: "small_claims_member" },
+  "separation-prenup": { standard: "separation_standard", member: "separation_member" },
+};
+
+const priceLabel = (k: string) => formatCad(planPrice(k).current);
+
+interface PlanInfo {
+  name: string;
+  price: string;
+  period: string;
+  description: string;
+  features: string[];
+  priceId: string;
+}
+
+const plans: Record<string, PlanInfo> = {
+  contracts: {
+    name: "Contract Library",
+    price: priceLabel("essential"),
+    period: "/mo",
+    description: "Template subscription only — not a legal-service membership",
     features: [
-      "50% off Notary Services",
-      "50% off Simple Wills",
-      "50% off Small Claims Litigation",
-      "50% off Separation & Pre-Nup Agreements",
-      "15% off all Affiliate Partner services",
-      "Email support",
+      "Download any contract template",
+      "Downloads subject to fair use",
+      "Canadian templates; suitability differs by province and situation",
+      "Month-to-month · cancel whenever",
     ],
+    priceId: "contract_library_en_monthly",
+  },
+  essential: {
+    name: "Essential Bundle",
+    price: "$4.99",
+    period: "/mo · 12-month term",
+    description: "Discounts on core legal services — yearly membership",
+    features: [...PF.essential, BILLING_SHORT],
+    priceId: "essential_monthly",
   },
   starter: {
-    name: "Starter",
-    price: "$6.99",
-    description: "Essential legal tools to get you started",
-    features: [
-      "Everything in Essential, plus:",
-      "1 AI Case Analysis per month",
-      "1 contract download/month (PDF or Word)",
-      "Free e-Notaries (in addition to 50% off in-person)",
-    ],
+    name: "Starter Bundle",
+    price: priceLabel("starter"),
+    period: "/mo · 12-month term",
+    description: "Essential legal tools — yearly membership",
+    features: [...PF.starter, BILLING_SHORT],
+    priceId: "starter_monthly",
   },
   professional: {
-    name: "Professional",
-    price: "$9.99",
-    description: "Full-featured plan for complete legal coverage",
-    features: [
-      "Everything in Starter, plus:",
-      "Up to 3 AI Case Analyses per month",
-      "5 contract downloads/month (PDF or Word)",
-      "Free in-person & e-Notaries",
-      "Legal memos included",
-      "Simple Wills included",
-      "Priority processing",
-    ],
+    name: "Professional Bundle",
+    price: priceLabel("professional"),
+    period: "/mo · 12-month term",
+    description: "Member services and tools — yearly membership",
+    features: [...PF.professional, BILLING_SHORT],
+    priceId: "professional_monthly",
   },
-  executive: {
-    name: "Executive",
-    price: "$14.99",
-    description: "Premium plan with unlimited access and maximum savings",
-    features: [
-      "Everything in Professional, plus:",
-      "Unlimited AI Case Analyses",
-      "Unlimited contract downloads (PDF or Word)",
-      "50% off Complex Wills",
-      "Free Demand Letters (up to 3 per year)",
-      "Dedicated priority support",
-    ],
+  business: {
+    name: "Executive Bundle",
+    price: priceLabel("executive"),
+    period: "/mo · 12-month term",
+    description: "Complete legal toolkit — yearly membership",
+    features: [...PF.executive, BILLING_SHORT],
+    priceId: "executive_monthly",
   },
-} as const;
+  "corporate-starter": {
+    name: "Business Starter — Sole Proprietors",
+    price: priceLabel("corporate-starter"),
+    period: "/mo · 12-month term",
+    description: "Starter business membership for freelancers and sole proprietors",
+    features: [
+      "Sole proprietorship / business name registration",
+      "Renewal reminders & filing support",
+      "3 lawyer letters or calls per year",
+      "3 document reviews per year (up to 15 pages)",
+      "Contract Library access",
+      BILLING_SHORT,
+    ],
+    priceId: "corporate_starter_monthly",
+  },
+  "corporate-a": {
+    name: "Corporate Package A — Business Formation",
+    price: priceLabel("corporate-a"),
+    period: "/mo · 12-month term",
+    description: "Business formation membership — from incorporation to an up-to-date minute book",
+    features: [
+      "Federal or Ontario incorporation",
+      "Annual return filing & minute book upkeep",
+      "Unlimited director, officer & address changes",
+      "Shareholder agreement drafting",
+      "10 lawyer letters or calls per year",
+      "10 document reviews per year (up to 20 pages)",
+      BILLING_SHORT,
+    ],
+    priceId: "corporate_a_monthly",
+  },
+  "corporate-b": {
+    name: "Corporate Package B — Procurement Law",
+    price: priceLabel("corporate-b"),
+    period: "/mo · 12-month term",
+    description: "Government contracting membership — RFPs, bids and public-sector contracts",
+    features: [
+      "RFP / bid response review",
+      "Bid protests, appeals & debriefings",
+      "Government contract negotiation & compliance review",
+      "20 lawyer letters or calls per year",
+      "20 document reviews per year (up to 25 pages)",
+      BILLING_SHORT,
+    ],
+    priceId: "corporate_b_monthly",
+  },
+  "corporate-c": {
+    name: "Corporate Package C — Litigation & Disputes",
+    price: priceLabel("corporate-c"),
+    period: "/mo · 12-month term",
+    description: "Corporate litigation membership — disputes, claims and commercial matters",
+    features: [
+      "Commercial dispute assessment",
+      "Contract breach & shareholder dispute support",
+      "Mediation & settlement negotiation",
+      "40 lawyer letters or calls per year",
+      "40 document reviews per year (up to 25 pages)",
+      "15 collection letters per month",
+      BILLING_SHORT,
+    ],
+    priceId: "corporate_c_monthly",
+  },
+};
 
-type PlanKey = keyof typeof plans;
-
-// Normalize legacy/aliased plan params to the four real tiers.
-function normalizePlan(raw: string | null): PlanKey {
-  const v = (raw || "").toLowerCase();
-  if (v === "business") return "executive";
-  if (v in plans) return v as PlanKey;
-  return "essential";
-}
+// The Contract Library subscription is billed per month; memberships are
+// 12-month commitments billed monthly, so the term note only shows there.
+const MONTH_TO_MONTH = ["contracts"];
 
 const Checkout = () => {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const { toast } = useToast();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  const { isMember, loading: membershipLoading } = useMembership();
 
-  const planParam = searchParams.get("plan") || searchParams.get("bundle");
-  const selectedKey = normalizePlan(planParam);
-  const plan = plans[selectedKey];
+  const serviceId = searchParams.get("service");
+  const service = serviceId ? featuredServices.find((s) => s.id === serviceId) : undefined;
+  const servicePrices = serviceId ? SERVICE_PRICE_IDS[serviceId] : undefined;
 
-  const [isProcessing, setIsProcessing] = useState(false);
+  const bundleKey = searchParams.get("bundle");
+  const planParam = searchParams.get("plan");
+  const langParam = searchParams.get("lang");
+  const requestedKey = bundleKey || planParam || "contracts";
+  const selectedKey = requestedKey === "executive" ? "business" : requestedKey;
+  const basePlan = plans[selectedKey] || plans.contracts;
+  const plan =
+    selectedKey === "contracts" && langParam === "fr"
+      ? {
+          ...basePlan,
+          name: "Contract Library — Français (French)",
+          price: "$5.99",
+          priceId: "contract_library_fr_monthly",
+          features: [...basePlan.features, "French-language templates (+$1/mo)"],
+        }
+      : basePlan;
 
-  const handleCheckout = async () => {
-    if (!user) {
-      toast({
-        title: "Sign in required",
-        description: "Please sign in to start your subscription.",
-      });
-      navigate(`/login?redirect=/checkout?plan=${selectedKey}`);
-      return;
-    }
+  const returnUrl = `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`;
 
-    setIsProcessing(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("create-checkout-session", {
-        body: { plan: selectedKey, origin: window.location.origin },
-      });
-      if (error) throw error;
-      if (data?.url) {
-        window.location.href = data.url as string; // redirect to Stripe Checkout
-        return;
-      }
-      throw new Error("No checkout URL returned");
-    } catch (err) {
-      console.error("checkout error:", err);
-      toast({
-        title: "Couldn't start checkout",
-        description: err instanceof Error ? err.message : "Please try again.",
-        variant: "destructive",
-      });
-      setIsProcessing(false);
-    }
-  };
+  // One-time fixed-price legal services (notary, will, small claims,
+  // separation). Members pay the member fee; everyone else the standard fee.
+  if (service && servicePrices) {
+    const memberPrice = isMember && user;
+    const priceId = memberPrice ? servicePrices.member : servicePrices.standard;
+    const fee = memberPrice ? service.memberFee : service.nonMemberFee;
+    return (
+      <Layout>
+        <div className="pt-32 pb-20 min-h-screen bg-gradient-to-b from-background to-muted/20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <div className="mb-8">
+              <h1 className="font-display text-3xl md:text-4xl text-foreground mb-2">{service.title}</h1>
+              <p className="text-muted-foreground">One-time payment for the published scope below.</p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card className="h-fit">
+                <CardHeader>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles className="h-5 w-5 text-secondary" />
+                    <CardTitle className="font-display">{service.title}</CardTitle>
+                  </div>
+                  <CardDescription className="font-body">
+                    {memberPrice ? "Member fee — your active membership applies." : "Non-member fee. Members pay less — compare plans."}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-5">
+                  <div className="flex items-baseline gap-1">
+                    <span className="font-display text-4xl font-bold text-foreground">${fee}</span>
+                    <span className="text-muted-foreground font-body">+ HST{service.id === "notary" ? " / document" : ""}</span>
+                  </div>
+                  <Separator />
+                  <p className="text-sm font-body text-muted-foreground">{service.scope}</p>
+                  <p className="text-xs leading-relaxed text-muted-foreground">{service.exclusion}</p>
+                  <Separator />
+                  <HolidayCheckoutNote />
+                  <p className="text-xs leading-relaxed text-muted-foreground">Your card is only held at payment. It is charged when a roster lawyer accepts the work; if no lawyer accepts, the hold is released and you are not charged.</p>
+                  <PriceNotice />
+                  {!memberPrice && (
+                    <Button variant="link" className="px-0" asChild>
+                      <Link to="/subscriptions">Compare member plans</Link>
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="font-display">Payment</CardTitle>
+                  <CardDescription className="font-body">
+                    Secure card payment. Each legal service is opened as a separate matter after a conflicts check and is confirmed in writing.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {loading || membershipLoading ? null : (
+                    <StripeEmbeddedCheckout
+                      priceId={priceId}
+                      quantity={1}
+                      customerEmail={user?.email ?? undefined}
+                      userId={user?.id}
+                      returnUrl={returnUrl}
+                    />
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+            <LegalDisclaimer context="membership" className="mt-8" />
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
+  const currentUrl = `/checkout?${bundleKey ? `bundle=${bundleKey}` : `plan=${planParam ?? "contracts"}`}${langParam ? `&lang=${langParam}` : ""}`;
 
   return (
     <Layout>
       <div className="pt-32 pb-20 min-h-screen bg-gradient-to-b from-background to-muted/20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <Link
-            to="/subscriptions"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="font-body text-sm">Back to plans</span>
-          </Link>
-
+          <div className="mb-8">
+            <h1 className="font-display text-3xl md:text-4xl text-foreground mb-2">Complete your membership</h1>
+            <p className="text-muted-foreground">{plan.name}</p>
+          </div>
           <div className="grid md:grid-cols-2 gap-8">
             {/* Order Summary */}
             <Card className="h-fit">
               <CardHeader>
                 <div className="flex items-center gap-2 mb-2">
                   <Sparkles className="h-5 w-5 text-secondary" />
-                  <CardTitle className="font-display">{plan.name} Plan</CardTitle>
+                  <CardTitle className="font-display">{plan.name}</CardTitle>
                 </div>
                 <CardDescription className="font-body">{plan.description}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-baseline gap-1">
                   <span className="font-display text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-muted-foreground font-body">/month</span>
+                  <span className="text-muted-foreground font-body">{plan.period}</span>
                 </div>
-
                 <Separator />
-
                 <ul className="space-y-3">
                   {plan.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-3">
@@ -157,66 +283,57 @@ const Checkout = () => {
                     </li>
                   ))}
                 </ul>
-
                 <Separator />
-
+                <PriceNotice />
                 <div className="flex justify-between items-center">
-                  <span className="font-body text-muted-foreground">Billed monthly</span>
-                  <span className="font-display text-xl font-bold">{plan.price}/mo</span>
+                  <span className="font-body text-muted-foreground">Monthly subscription fee (HST extra)</span>
+                  <span className="font-display text-xl font-bold">{plan.price}</span>
                 </div>
+                {selectedKey !== "contracts" && activeHolidayPromotion() && (
+                  <p className="text-sm text-center font-semibold text-secondary font-body">
+                    {activeHolidayPromotion()!.name} deal: {HOLIDAY_DISCOUNT_PERCENT}% off the regular {formatCad(planPrice(selectedKey === "business" ? "executive" : selectedKey).regular)}/mo, for your full 12-month term.
+                  </p>
+                )}
+                {selectedKey === "contracts" && <HolidayCheckoutNote firstMonth />}
+                {plan.period.includes("/mo") && !MONTH_TO_MONTH.includes(selectedKey) && (
+                  <p className="text-xs text-center text-muted-foreground font-body">{BILLING_NOTE}</p>
+                )}
               </CardContent>
             </Card>
 
-            {/* Checkout action */}
-            <Card className="h-fit">
+            {/* Payment */}
+            <Card>
               <CardHeader>
-                <CardTitle className="font-display flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5" />
-                  Secure Checkout
-                </CardTitle>
+                <CardTitle className="font-display">Payment</CardTitle>
                 <CardDescription className="font-body">
-                  You'll be redirected to Stripe to enter your payment details safely.
+                  Secure card payment. Your membership activates when the payment completes.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <ul className="space-y-3 text-sm font-body text-muted-foreground">
-                  <li className="flex items-center gap-3">
-                    <Check className="h-5 w-5 text-secondary shrink-0" />
-                    Cancel anytime from your account
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="h-5 w-5 text-secondary shrink-0" />
-                    Powered by Stripe — we never store your card
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Check className="h-5 w-5 text-secondary shrink-0" />
-                    Instant access after payment
-                  </li>
-                </ul>
-
-                <Button
-                  onClick={handleCheckout}
-                  className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
-                  size="lg"
-                  disabled={isProcessing}
-                >
-                  {isProcessing ? (
-                    "Redirecting…"
-                  ) : (
-                    <>
-                      <Lock className="mr-2 h-4 w-4" />
-                      Proceed to Payment
-                    </>
-                  )}
-                </Button>
-
-                <p className="text-xs text-center text-muted-foreground font-body">
-                  <Lock className="inline h-3 w-3 mr-1" />
-                  Payments are processed securely by Stripe.
-                </p>
+              <CardContent>
+                {loading ? null : !user ? (
+                  <div className="space-y-4">
+                    <p className="text-sm text-muted-foreground font-body">
+                      Sign in (or create a free account) so your membership and receipts are attached to you.
+                    </p>
+                    <Button className="w-full" asChild>
+                      <Link to={`/login?redirect=${encodeURIComponent(currentUrl)}`}>
+                        <LogIn className="h-4 w-4 mr-2" /> Sign in to continue
+                      </Link>
+                    </Button>
+                  </div>
+                ) : (
+                  <StripeEmbeddedCheckout
+                    priceId={selectedKey === "contracts" ? plan.priceId : `plan:${selectedKey === "business" ? "executive" : selectedKey}`}
+                    quantity={1}
+                    customerEmail={user.email ?? undefined}
+                    userId={user.id}
+                    returnUrl={returnUrl}
+                  />
+                )}
               </CardContent>
             </Card>
           </div>
+          {selectedKey !== "contracts" && <LegalDisclaimer context="membership" className="mt-8" />}
         </div>
       </div>
     </Layout>

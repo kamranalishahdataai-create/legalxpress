@@ -1,4 +1,5 @@
 import { ProviderNotice, PriceNotice } from "@/components/legal/PracticeNotice";
+import { BusinessMembershipExtensions, MembershipAddOns } from "@/components/membership/MembershipExtensions";
 import { JURISDICTION_NOTICE } from "@/data/practiceTerms";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -108,22 +109,6 @@ const services = [
     ],
   },
   {
-    id: "divorce",
-    slug: "divorce",
-    icon: Heart,
-    image: divorceImg,
-    title: "Simple Divorce",
-    description: "Straightforward, non-litigated divorce proceedings with compassionate and efficient service.",
-    features: [
-      "Uncontested divorce applications",
-      "Separation agreements",
-      "Division of property drafting",
-      "Court document preparation",
-      "Filing & service handling",
-      "Final divorce certificate",
-    ],
-  },
-  {
     id: "escrow-agent",
     slug: "escrow-agent",
     icon: Landmark,
@@ -137,38 +122,6 @@ const services = [
       "Holdback and earn-out administration",
       "Document escrow & conditional release",
       "Written confirmation of release conditions",
-    ],
-  },
-  {
-    id: "process-service",
-    slug: "process-service",
-    icon: Send,
-    image: divorceImg,
-    title: "Process Service",
-    description: "Coordination of document service for Ontario matters. Availability and independent provider charges are confirmed before engagement.",
-    features: [
-      "Personal & substituted service",
-      "Claims, applications & motion materials",
-      "Family and divorce documents",
-      "Demand letters & notices",
-      "Sworn Affidavit of Service provided",
-      "Skip tracing for hard-to-locate parties",
-    ],
-  },
-  {
-    id: "sred",
-    slug: "sred",
-    icon: FlaskConical,
-    image: incorporationsImg,
-    title: "SR&ED Tax Credit Support",
-    description: "Legal support behind Scientific Research & Experimental Development claims \u2014 structuring, agreements, and CRA review representation.",
-    features: [
-      "SR&ED eligibility & structuring review",
-      "Contractor, employee & IP ownership agreements",
-      "Documentation & record-keeping frameworks",
-      "Related-party and subcontract SR&ED issues",
-      "CRA review & audit response support",
-      "Notice of Objection & appeal representation",
     ],
   },
   {
@@ -196,13 +149,32 @@ export default function Services() {
       <section className="py-20 hero-gradient">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-            Our Legal Services
+            Membership Services & Add-ons
           </h1>
           <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto font-body">
-            Legal services under Ontario licensing, with independent referrals for matters outside our practice.
+            Member access to Ontario-licensed lawyers at discounted rates, with independent referrals for other matters.
           </p>
         </div>
       </section>
+
+      <section className="py-12 bg-background"><div className="container gutter-x max-w-6xl">
+        <h2 className="font-display text-3xl font-bold">Business memberships</h2>
+        <p className="text-muted-foreground mt-3">Access corporate legal support through Business Starter and Corporate Packages A, B and C.</p>
+        <Button variant="link" className="px-0 mt-3" asChild><Link to="/subscriptions">Compare business memberships<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+        <BusinessMembershipExtensions />
+        <MembershipAddOns />
+      </div></section>
+
+      <section className="py-12 bg-muted/30"><div className="container gutter-x max-w-6xl">
+        <h2 className="font-display text-3xl font-bold mb-4">Contracts & Templates</h2>
+        <p className="text-muted-foreground mb-5">Explore the Contract Library as a separate document resource. Templates are informational and are not a substitute for advice from your lawyer.</p>
+        <Button asChild><Link to="/contracts">Open Contract Library<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+      </div></section>
+      <section className="py-12 bg-background"><div className="container gutter-x max-w-6xl">
+        <h2 className="font-display text-3xl font-bold mb-4">Case Law Research Tool</h2>
+        <p className="text-muted-foreground mb-5">Research published cases using an informational tool, separate from a lawyer’s advice or representation.</p>
+        <Button variant="outline" asChild><Link to="/case-analysis">Search case law<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+      </div></section>
 
       {/* Services List */}
       <section className="py-20 bg-background">

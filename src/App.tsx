@@ -10,6 +10,10 @@ import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ClientIntake from "./pages/ClientIntake";
+import PartnershipsRogers from "./pages/PartnershipsRogers";
+import PartnershipsBell from "./pages/PartnershipsBell";
+import PartnershipsTelus from "./pages/PartnershipsTelus";
+import PartnershipsBet99 from "./pages/PartnershipsBet99";
 import Services from "./pages/Services";
 import Book from "./pages/Book";
 import CaseAnalysisPage from "./pages/CaseAnalysis";
@@ -34,6 +38,7 @@ import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Checkout from "./pages/Checkout";
+import CheckoutReturn from "./pages/CheckoutReturn";
 import CommunityPage from "./pages/Community";
 import FounderMembers from "./pages/FounderMembers";
 import PromoDeals from "./pages/PromoDeals";
@@ -78,6 +83,10 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/intake" element={<ClientIntake />} />
+              <Route path="/partnerships/rogers" element={<PartnershipsRogers />} />
+              <Route path="/partnerships/bell" element={<PartnershipsBell />} />
+              <Route path="/partnerships/telus" element={<PartnershipsTelus />} />
+              <Route path="/partnerships/bet99" element={<PartnershipsBet99 />} />
 
 
               <Route path="/services" element={<Services />} />
@@ -107,6 +116,7 @@ const App = () => (
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/checkout" element={<Checkout />} />
+              <Route path="/checkout/return" element={<CheckoutReturn />} />
               <Route path="/community" element={<CommunityPage />} />
               <Route path="/founder-members" element={<FounderMembers />} />
               <Route path="/promo-deals" element={<PromoDeals />} />

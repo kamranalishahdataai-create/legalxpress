@@ -37,7 +37,7 @@ const Privacy = () => {
           </h1>
           <p className="font-body text-muted-foreground mb-10">
             Last updated: {updated} &middot; Applies to LegalXpress, its website, member portal,
-            contract library, AI-assisted tools and legal services provided in Canada.
+            contract library, AI-assisted tools and membership requests to connect with independent roster lawyers.
           </p>
 
           <nav
@@ -60,8 +60,8 @@ const Privacy = () => {
             <section id="scope">
               <h2>1. Scope and Who We Are</h2>
               <p>
-                LegalXpress ("LegalXpress", "we", "us" or "our") is a Canadian legal services
-                practice offering in-house legal services, memberships, consultations, an AI-assisted
+                LegalXpress ("LegalXpress", "we", "us" or "our") is a Canadian membership company (not a law firm)
+                offering memberships that provide access to independent lawyers, consultations, an AI-assisted
                 case law research tool and a contract template library. This Privacy Policy explains how
                 we collect, use, disclose, safeguard and retain personal information.
               </p>
@@ -69,14 +69,14 @@ const Privacy = () => {
                 We handle personal information in accordance with the{" "}
                 <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and
                 substantially similar provincial privacy legislation (including Quebec's Law 25,
-                Alberta's PIPA, British Columbia's PIPA), as well as the professional confidentiality
-                obligations imposed on licensees by the Law Society of Ontario. Where professional
-                obligations are stricter than privacy legislation, the professional obligations apply.
+                Alberta's PIPA, British Columbia's PIPA). Independent roster lawyers are separately
+                responsible for their professional confidentiality obligations, including those imposed
+                by the Law Society of Ontario where applicable. LegalXpress is not a licensee or a law practice.
               </p>
               <p>
                 This policy does not apply to third-party websites, affiliate law firms or partner
-                service providers that you engage directly. Those organizations maintain their own
-                privacy practices.
+                service providers that you engage directly. Independent roster lawyers also maintain
+                their own privacy and professional obligations for their legal-service records.
               </p>
             </section>
 
@@ -99,7 +99,7 @@ const Privacy = () => {
                 </li>
                 <li>
                   <strong>Conflict-check data:</strong> the names of counterparties and related
-                  entities needed to run a conflicts search before we can act for you.
+                  entities shared for a roster lawyer's conflict check before that lawyer can act for you.
                 </li>
                 <li>
                   <strong>Billing data:</strong> subscription plan, invoices, transaction history and
@@ -143,18 +143,19 @@ const Privacy = () => {
               <ul>
                 <li>To open and administer your account, membership and billing.</li>
                 <li>
-                  To run conflict-of-interest checks and client identification and verification
-                  procedures required by law society rules.
+                  To coordinate your request with a roster lawyer, who conducts their own
+                  conflict-of-interest checks and client identification and verification procedures.
                 </li>
                 <li>
-                  To provide the legal services you request, including consultations, drafting,
-                  reviews, notarial and commissioning services, and litigation support.
+                  To connect you with independent roster lawyers for requested consultations, drafting,
+                  reviews, notarial and commissioning services, and litigation support. The lawyer,
+                  not LegalXpress, provides and is responsible for those legal services.
                 </li>
                 <li>To generate AI-assisted case summaries, memos and contract drafts you request.</li>
                 <li>To deliver, personalize and localize contract templates (English and French).</li>
                 <li>
                   To arrange an independent professional referral with your consent where the service falls
-                  outside our practice.
+                  outside our roster lawyers' practice areas.
                 </li>
                 <li>
                   To send service messages: booking confirmations, receipts, renewal notices, deadline
@@ -169,8 +170,9 @@ const Privacy = () => {
                   and prevent abuse.
                 </li>
                 <li>
-                  To comply with legal, regulatory, tax, insurance and law society record-keeping
-                  obligations, and to establish or defend legal claims.
+                  To comply with LegalXpress's legal, regulatory, tax and record-keeping obligations,
+                  and to establish or defend legal claims. Roster lawyers separately comply with
+                  their own professional record-keeping requirements.
                 </li>
               </ul>
               <p>
@@ -191,8 +193,9 @@ const Privacy = () => {
               <p>
                 You may withdraw consent at any time, subject to legal and contractual restrictions
                 and reasonable notice. Withdrawing consent may mean we can no longer provide some or
-                all of our services to you. We cannot delete information we are professionally or
-                legally required to retain, including files relating to a retainer.
+                all of our membership services to you. We cannot delete information we are legally
+                required to retain. Requests concerning a lawyer's retainer or legal-service file
+                must be addressed to that lawyer, subject to their professional obligations.
               </p>
             </section>
 
@@ -201,9 +204,10 @@ const Privacy = () => {
               <p>
                 Communications with a licensed lawyer or paralegal in the course of seeking or
                 receiving legal advice are confidential and may be protected by solicitor-client
-                privilege. We treat all client and prospective client information as confidential and
-                disclose it only with your instructions or where required or permitted by law society
-                rules or a court order.
+                privilege. LegalXpress treats member and request information as confidential under
+                this policy; submitting it to LegalXpress does not itself make it privileged.
+                The providing lawyer is responsible for professional confidentiality and privilege
+                in their legal-service relationship with you.
               </p>
               <p>
                 <strong>Important:</strong> Privilege attaches to legal advice from a licensee. It
@@ -290,16 +294,17 @@ const Privacy = () => {
                 </li>
                 <li>
                   <strong>Professional advisers and insurers:</strong> where reasonably necessary,
-                  including our professional liability insurer and auditors.
+                  including our business insurers and auditors. Each roster lawyer maintains their
+                  own applicable professional liability coverage.
                 </li>
                 <li>
                   <strong>Regulators and courts:</strong> where required by a subpoena, warrant, court
                   order, law society investigation or other lawful demand.
                 </li>
                 <li>
-                  <strong>Business transactions:</strong> in connection with a merger, practice
-                  transfer or sale, subject to confidentiality obligations and applicable law society
-                  requirements.
+                  <strong>Business transactions:</strong> in connection with a merger, business
+                  transfer or sale, subject to confidentiality obligations and applicable privacy law.
+                  A lawyer's legal-service records remain subject to that lawyer's separate professional obligations.
                 </li>
               </ul>
               <p>We do not sell personal information and we do not rent contact lists.</p>
@@ -310,7 +315,7 @@ const Privacy = () => {
               <p>
                 Our infrastructure is Canada-focused, but some service providers may store or process
                 data outside Canada, including in the United States and the European Union. In particular, inputs to the
-                Case Law Research Tool are sent to OpenAI for processing in the United States to
+                Case Law Research Tool are sent to Anthropic for processing in the United States to
                 retrieve, rank and summarize decisions. We use business API terms that exclude use of
                 inputs for model training, with the shortest retention available. When
                 personal information is held in another jurisdiction, it may be accessible to the
@@ -343,14 +348,14 @@ const Privacy = () => {
               <h2>12. Retention and Destruction</h2>
               <ul>
                 <li>
-                  <strong>Client and matter files:</strong> retained for at least the period required
-                  by law society rules and the applicable limitation periods, generally a minimum of
-                  ten years from the close of the file, and longer for trust records, real estate,
-                  estates and minors' matters.
+                  <strong>Membership requests and review records:</strong> retained for the purposes
+                  described in this policy and applicable legal requirements. Independent roster
+                  lawyers retain their own client and matter files under their professional obligations.
                 </li>
                 <li>
-                  <strong>Financial and trust records:</strong> retained as required by the by-laws
-                  governing licensees and by tax law.
+                  <strong>Financial records:</strong> LegalXpress retains membership billing records
+                  as required by tax and accounting law. Roster lawyers separately retain any trust
+                  and legal-service billing records under the rules governing their licences.
                 </li>
                 <li>
                   <strong>Account, analytics and marketing data:</strong> retained while your account

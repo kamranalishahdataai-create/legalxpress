@@ -1,3 +1,4 @@
+import { fromPrice } from "@/lib/holidayPromotions";
 import { JURISDICTION_NOTICE, CONFIDENTIALITY_NOTICE, MEMBERSHIP_NOTICE } from "@/data/practiceTerms";
 import { HelpCircle } from "lucide-react";
 
@@ -5,18 +6,18 @@ const questions = [
   {q: "Is my information confidential?", a: CONFIDENTIALITY_NOTICE},
   {
     q: "What does a LegalXpress membership include?",
-    a: "Memberships start at $4.99/month + HST, with a 12-month commitment billed monthly. They give member pricing on the defined scope of legal services, plus tools according to plan. HST, filing fees and disbursements are extra. Each legal service is confirmed in writing and billed when delivered.",
+    a: `Memberships start at ${fromPrice("essential")}/month + HST (50% off during Canadian holiday deals), with a 12-month commitment billed monthly. They give member pricing on the defined scope of legal services, plus tools according to plan. HST, filing fees and disbursements are extra. Each legal service is confirmed in writing and billed when delivered.`,
   },
   {
-    q: "What legal services are provided in house?",
-    a: "These services are provided by Shiv Kumar Passi, Lawyer (LSO No. 70089L): incorporations and corporate governance, commercial contracts, corporate and procurement litigation support, wills and estate documents, notary and commissioning, and independent legal advice.",
+    q: "What legal services can members access through roster lawyers?",
+    a: "Members access these services through licensed lawyers on our roster: incorporations and corporate governance, commercial contracts, corporate and procurement litigation support, wills and estate documents, notary and commissioning, and independent legal advice.",
   },
   {
     q: "Is my membership a deposit toward legal work?",
     a: MEMBERSHIP_NOTICE,
   },
   {
-    q: "Where does LegalXpress provide legal services?",
+    q: "Where can members access roster-lawyer services?",
     a: JURISDICTION_NOTICE,
   },
 ];

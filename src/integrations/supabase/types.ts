@@ -581,6 +581,58 @@ export type Database = {
           },
         ]
       }
+      lawyer_presence: {
+        Row: {
+          channels: string[]
+          display_name: string
+          is_affiliate: boolean
+          is_available: boolean
+          last_seen: string
+          lawyer_id: string
+          practice_areas: string[]
+        }
+        Insert: {
+          channels?: string[]
+          display_name?: string
+          is_affiliate?: boolean
+          is_available?: boolean
+          last_seen?: string
+          lawyer_id: string
+          practice_areas?: string[]
+        }
+        Update: {
+          channels?: string[]
+          display_name?: string
+          is_affiliate?: boolean
+          is_available?: boolean
+          last_seen?: string
+          lawyer_id?: string
+          practice_areas?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lawyer_presence_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: true
+            referencedRelation: "current_lawyer_active"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lawyer_presence_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: true
+            referencedRelation: "lawyers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lawyer_presence_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: true
+            referencedRelation: "lawyers_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lawyer_referral_requests: {
         Row: {
           ai_recommendations: Json | null
@@ -642,6 +694,7 @@ export type Database = {
           google_calendar_id: string | null
           id: string
           is_active: boolean
+          is_affiliate: boolean
           lso_number: string
           phone: string | null
           practice_areas: string[]
@@ -657,6 +710,7 @@ export type Database = {
           google_calendar_id?: string | null
           id?: string
           is_active?: boolean
+          is_affiliate?: boolean
           lso_number: string
           phone?: string | null
           practice_areas?: string[]
@@ -672,6 +726,7 @@ export type Database = {
           google_calendar_id?: string | null
           id?: string
           is_active?: boolean
+          is_affiliate?: boolean
           lso_number?: string
           phone?: string | null
           practice_areas?: string[]
@@ -679,6 +734,150 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      live_consult_messages: {
+        Row: {
+          body: string
+          consult_id: string
+          created_at: string
+          id: string
+          sender_id: string | null
+          sender_role: string
+        }
+        Insert: {
+          body: string
+          consult_id: string
+          created_at?: string
+          id?: string
+          sender_id?: string | null
+          sender_role: string
+        }
+        Update: {
+          body?: string
+          consult_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string | null
+          sender_role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_consult_messages_consult_id_fkey"
+            columns: ["consult_id"]
+            isOneToOne: false
+            referencedRelation: "live_consults"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      live_consults: {
+        Row: {
+          billable_minutes: number
+          billing_status: string
+          channel: string
+          client_id: string | null
+          client_name: string
+          client_phone: string
+          created_at: string
+          deposit_session_id: string | null
+          ended_at: string | null
+          guest_token: string | null
+          id: string
+          is_emergency: boolean
+          lawyer_id: string | null
+          meeting_link: string
+          other_parties: string
+          question: string
+          requested_lawyer_id: string | null
+          started_at: string | null
+          status: string
+        }
+        Insert: {
+          billable_minutes?: number
+          billing_status?: string
+          channel: string
+          client_id?: string | null
+          client_name: string
+          client_phone?: string
+          created_at?: string
+          deposit_session_id?: string | null
+          ended_at?: string | null
+          guest_token?: string | null
+          id?: string
+          is_emergency?: boolean
+          lawyer_id?: string | null
+          meeting_link?: string
+          other_parties?: string
+          question: string
+          requested_lawyer_id?: string | null
+          started_at?: string | null
+          status?: string
+        }
+        Update: {
+          billable_minutes?: number
+          billing_status?: string
+          channel?: string
+          client_id?: string | null
+          client_name?: string
+          client_phone?: string
+          created_at?: string
+          deposit_session_id?: string | null
+          ended_at?: string | null
+          guest_token?: string | null
+          id?: string
+          is_emergency?: boolean
+          lawyer_id?: string | null
+          meeting_link?: string
+          other_parties?: string
+          question?: string
+          requested_lawyer_id?: string | null
+          started_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_consults_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "current_lawyer_active"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_consults_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "lawyers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_consults_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "lawyers_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_consults_requested_lawyer_id_fkey"
+            columns: ["requested_lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "current_lawyer_active"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_consults_requested_lawyer_id_fkey"
+            columns: ["requested_lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "lawyers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_consults_requested_lawyer_id_fkey"
+            columns: ["requested_lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "lawyers_public"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       memberships: {
         Row: {
@@ -892,6 +1091,60 @@ export type Database = {
         }
         Relationships: []
       }
+      purchases: {
+        Row: {
+          amount_cents: number | null
+          created_at: string | null
+          currency: string | null
+          decided_at: string | null
+          decided_by: string | null
+          environment: string
+          holiday_promotion: string | null
+          id: string
+          payment_intent_id: string | null
+          price_id: string
+          product_name: string | null
+          status: string
+          stripe_customer_id: string | null
+          stripe_session_id: string
+          user_id: string | null
+        }
+        Insert: {
+          amount_cents?: number | null
+          created_at?: string | null
+          currency?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          environment?: string
+          holiday_promotion?: string | null
+          id?: string
+          payment_intent_id?: string | null
+          price_id: string
+          product_name?: string | null
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_session_id: string
+          user_id?: string | null
+        }
+        Update: {
+          amount_cents?: number | null
+          created_at?: string | null
+          currency?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          environment?: string
+          holiday_promotion?: string | null
+          id?: string
+          payment_intent_id?: string | null
+          price_id?: string
+          product_name?: string | null
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_session_id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           client_company: string | null
@@ -952,6 +1205,54 @@ export type Database = {
           real_spots_claimed?: number
           spots_remaining?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean | null
+          created_at: string | null
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          id: string
+          price_id: string
+          product_id: string
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          cancel_at_period_end?: boolean | null
+          created_at?: string | null
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id: string
+          product_id: string
+          status?: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean | null
+          created_at?: string | null
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id?: string
+          product_id?: string
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          updated_at?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -1034,6 +1335,7 @@ export type Database = {
       }
     }
     Functions: {
+      request_guest_token: { Args: never; Returns: string }
       tick_ai_subscriber_spot: { Args: never; Returns: undefined }
     }
     Enums: {

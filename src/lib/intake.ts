@@ -28,7 +28,7 @@ export const conflictSchema = z.object({
   deadline: text(40),
   parties: z.array(z.object({ name: text(200).min(2, "Enter the party’s full name."), relationship: text(120).min(1, "Choose the party’s relationship.") })).max(30),
   noOtherParties: z.boolean(),
-  consent: z.literal(true, { errorMap: () => ({ message: "Confirm permission to use these details for intake review." }) }),
+  consent: z.literal(true, { errorMap: () => ({ message: "Confirm permission to use these details for this review." }) }),
 }).superRefine((value, ctx) => {
   if (value.purpose !== "matter" && !intakePlans.some(p => p === value.plan)) ctx.addIssue({ code: "custom", path: ["plan"], message: "Choose a membership plan." });
   if (value.clientType === "organization" && (!value.organization || !value.authority)) ctx.addIssue({ code: "custom", path: ["organization"], message: "Enter the organization’s legal name and your authority to instruct us." });

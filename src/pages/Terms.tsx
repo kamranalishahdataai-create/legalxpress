@@ -41,7 +41,8 @@ const Terms = () => {
           </h1>
           <p className="font-body text-muted-foreground mb-10">
             Last updated: {updated} &middot; These terms govern the LegalXpress website, memberships,
-            contract library, AI-assisted tools and legal services provided under Ontario licensing.
+            contract library, AI-assisted tools and access to independent roster lawyers. Each lawyer's
+            separate written engagement governs their legal services.
           </p>
 
           <div className="rounded-xl border border-secondary/40 bg-secondary/10 p-6 mb-10">
@@ -85,7 +86,7 @@ const Terms = () => {
                 organization.
               </p>
               <p>
-                Where you retain us for legal services, a separate engagement letter or retainer
+                LegalXpress is a membership company, not a law firm. Where you retain a roster lawyer for legal services, that lawyer's separate engagement letter or retainer
                 agreement governs that representation. If there is a conflict, the engagement letter
                 prevails for that matter.
               </p>
@@ -120,31 +121,31 @@ const Terms = () => {
                 your specific circumstances.
               </p>
               <p>
-                A solicitor-client relationship is created only when (a) we have completed a conflicts
-                check and client identification and verification, (b) we have expressly agreed in
+                A solicitor-client relationship is created only between you and a roster lawyer, and only when (a) that lawyer has completed a conflicts
+                check and client identification and verification, (b) the lawyer has expressly agreed in
                 writing to act for you, and (c) any required retainer has been paid. Sending us
                 information before that point does not create a relationship and may not be
-                privileged. Do not send confidential or time-sensitive material until we confirm an
+                privileged. Do not send confidential or time-sensitive material until the lawyer confirms an
                 engagement.
               </p>
               <p>
                 Legal services are provided by licensees of the Law Society of Ontario and are offered
                 only in jurisdictions in which the responsible licensee is authorized to practise.
-                Deadlines and limitation periods are your responsibility until we are formally
+                Deadlines and limitation periods are your responsibility until a roster lawyer is formally
                 retained on a matter.
               </p>
             </section>
 
             <section id="scope-services">
               <h2>4. Scope of Services</h2>
-              <p>Depending on your plan and what you purchase, we may provide:</p>
+              <p>LegalXpress provides membership access and informational tools, not legal services. Depending on your plan and what you purchase, you may access:</p>
               <ul>
                 <li>Membership plans that include or discount defined legal services;</li>
-                <li>Paid consultations with a licensee;</li>
-                <li>Document drafting, review, notarial and commissioning services;</li>
+                <li>Paid consultations provided by an independent roster lawyer;</li>
+                <li>Document drafting, review, notarial and commissioning services provided by the independently retained lawyer;</li>
                 <li>Access to the contract template library in English and French;</li>
                 <li>an automated Case Law Research Tool, summaries and drafting support;</li>
-                <li>Referrals to affiliate partners for services we do not provide in-house.</li>
+                <li>Referrals to affiliate partners for services outside our roster lawyers' practice areas.</li>
               </ul>
               <p>
                 We may modify, add or discontinue features. Where a change materially reduces the
@@ -174,7 +175,7 @@ const Terms = () => {
                   Discounted or included services apply to the specific services listed in your plan.
                   Work outside the plan (for example, contested litigation, complex corporate matters,
                   disbursements, government filing fees and third-party charges) is quoted separately
-                  and billed under an engagement letter.
+                  and billed under the providing lawyer's engagement letter.
                 </li>
                 <li>
                   We may change pricing on renewal with at least 30 days' notice. Failed payments may
@@ -203,7 +204,7 @@ const Terms = () => {
                   downloaded, because the value is delivered immediately.
                 </li>
                 <li>
-                  Fees paid on account of legal services are handled in accordance with law society
+                  The providing lawyer handles fees paid on account of legal services in accordance with law society
                   trust and billing rules; unearned fees are refunded.
                 </li>
                 <li>
@@ -291,7 +292,7 @@ const Terms = () => {
               </ul>
             </section>
 
-            <section id="referrals"><h2>10. Referral Network</h2><p>{REFERRAL_POLICY}</p><p>When a matter is outside our practice, we run a conflicts check and provide the names and contact details of at least two licensed professionals where reasonably possible. If only one is available, we explain why. You remain free to retain anyone; their retainer, fees and work are independent of LegalXpress. We do not reward client referrals.</p></section>
+            <section id="referrals"><h2>10. Referral Network</h2><p>{REFERRAL_POLICY}</p><p>When a matter is outside our roster lawyers' practice areas, we provide the names and contact details of at least two licensed professionals where reasonably possible. Each professional conducts their own conflict check before accepting work. If only one is available, we explain why. You remain free to retain anyone; their retainer, fees and work are independent of LegalXpress. We do not reward client referrals.</p></section>
 
             <section id="conduct">
               <h2>11. Acceptable Use</h2>
@@ -325,13 +326,12 @@ const Terms = () => {
               </p>
             </section>
 
-            <section id="confidentiality"><h2>13. Confidentiality and Conflicts</h2><p>{CONFIDENTIALITY_NOTICE}</p><p>We run a conflicts check before accepting a matter and may decline to act.</p></section>
+            <section id="confidentiality"><h2>13. Confidentiality and Conflicts</h2><p>{CONFIDENTIALITY_NOTICE}</p><p>Each roster lawyer conducts their own conflict check before accepting a matter and may decline to act. LegalXpress does not accept legal matters or clear conflicts on a lawyer's behalf.</p></section>
 
             <section id="disclaimer">
-              <h2>14. Disclaimers</h2><p>Sections 14 and 15 do not apply to legal services, which are governed by the written engagement confirmation and by law. Nothing in these terms excludes our professional responsibility for legal services.</p>
+              <h2>14. Disclaimers</h2><p>Sections 14 and 15 do not apply to legal services provided by independent roster lawyers, which are governed by each lawyer's written engagement confirmation and by law. Nothing in these terms excludes or limits the providing lawyer's professional responsibility for their legal services.</p>
               <p>
-                Except for legal services provided under a signed engagement, which are performed with
-                the reasonable care and skill of an Ontario lawyer, the website, templates, tools and
+                Legal services are provided separately by the retained roster lawyer under their signed engagement and professional obligations. The LegalXpress website, templates, tools and
                 content are provided "as is" and "as available" without warranties of any kind, whether
                 express, implied or statutory, including implied warranties of merchantability, fitness
                 for a particular purpose, accuracy, currency and non-infringement.
@@ -351,7 +351,7 @@ const Terms = () => {
             <section id="liability">
               <h2>15. Limitation of Liability</h2>
               <p>
-                To the maximum extent permitted by law, LegalXpress and its licensees, employees,
+                To the maximum extent permitted by law, LegalXpress and its employees,
                 contractors and suppliers are not liable for indirect, incidental, special,
                 consequential, exemplary or punitive damages, or for loss of profits, revenue, business,
                 goodwill or data, arising from or relating to the website, templates or AI tools, even
@@ -433,8 +433,9 @@ const Terms = () => {
                   after the effective date is acceptance.
                 </li>
                 <li>
-                  <strong>Entire agreement.</strong> These Terms, the Privacy Policy and any engagement
-                  letter form the entire agreement between us on their subject matter.
+                  <strong>Entire agreement.</strong> These Terms and the Privacy Policy form the entire
+                  agreement between you and LegalXpress on their subject matter. Any legal engagement
+                  is a separate agreement between you and the providing lawyer.
                 </li>
                 <li>
                   <strong>Severability.</strong> If a provision is unenforceable, the rest remains in
@@ -445,7 +446,7 @@ const Terms = () => {
                 </li>
                 <li>
                   <strong>Assignment.</strong> You may not assign these Terms without our consent; we may
-                  assign them as part of a practice transfer or reorganization.
+                  assign them as part of a business transfer or reorganization.
                 </li>
                 <li>
                   <strong>Force majeure.</strong> Neither party is liable for delays caused by events
@@ -465,7 +466,7 @@ const Terms = () => {
               <p className="mt-2">
                 <strong>LegalXpress</strong>
                 <br />
-                Shiv Kumar Passi, Lawyer, Law Society of Ontario licence No. 70089L
+                Legal membership company (not a law firm)
                 <br />
                 <strong>Phone:</strong> (647) 200-9104
                 <br />

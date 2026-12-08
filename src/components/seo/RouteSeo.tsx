@@ -12,15 +12,15 @@ const SELF_MANAGED = ["/", "/landing"];
 
 const ROUTE_META: Record<string, RouteMeta> = {
   "/home": {
-    title: "Legal Memberships & Ontario-Licensed Lawyer | LegalXpress",
+    title: "Membership Access to Independent Lawyers | LegalXpress",
     description:
-      "Membership-first legal services in Canada: corporate, contracts, wills, demand letters and notary work in house, affiliates for the rest. From $4.99/month + HST, with a 12-month commitment billed monthly.",
+      "LegalXpress memberships connect you with independent roster lawyers for corporate, contract, wills and notary services at member rates. From $4.99/month + HST, with a 12-month commitment billed monthly.",
   },
 
   "/services": {
-    title: "Legal Services in Canada | Corporate, Wills & Notary",
+    title: "Roster-Lawyer Services | Corporate, Wills & Notary | LegalXpress",
     description:
-      "Incorporations, shareholder agreements, contracts, wills, notary and litigation support provided in house by a licensed Ontario lawyer.",
+      "Access independent licensed roster lawyers for incorporations, shareholder agreements, contracts, wills, notary and litigation support through LegalXpress memberships.",
   },
   "/book": {
     title: "Book a Free 30-Minute Legal Consultation | LegalXpress",
@@ -28,7 +28,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
       "Schedule a free 30-minute consultation with a licensed Ontario lawyer. Follow-on fees: $200 per 30 minutes or $375 per hour, plus HST.",
   },
   "/subscriptions": {
-    title: "Legal Membership Plans from $4.99/Month | LegalXpress",
+    title: "Legal Membership Plans | LegalXpress",
     description:
       "Compare Essential, Starter, Professional and Executive legal memberships. Discounted notary, wills, litigation and contract services under Ontario licensing.",
   },
@@ -48,10 +48,30 @@ const ROUTE_META: Record<string, RouteMeta> = {
       "Members enter their claim details and download a document arranged in the structure of Ontario's Plaintiff's Claim (Form 7A) or Statement of Claim (Form 14A). Automated formatting; not lawyer-reviewed; not filed.",
     noindex: true,
   },
+  "/partnerships/rogers": {
+    title: "Rogers Partnership Concept | LegalXpress",
+    description:
+      "A concept proposal for Rogers: LegalXpress memberships included in eligible Rogers plans, with illustrative member and corporate offers. No live offer.",
+  },
+  "/partnerships/bell": {
+    title: "Bell Partnership Concept | LegalXpress",
+    description:
+      "A concept proposal for Bell: LegalXpress memberships and corporate packages with loyalty pricing for Bell customers. No live offer.",
+  },
+  "/partnerships/telus": {
+    title: "TELUS Partnership Concept | LegalXpress",
+    description:
+      "A concept proposal for TELUS: LegalXpress memberships and corporate packages with loyalty pricing for TELUS customers. No live offer.",
+  },
+  "/partnerships/bet99": {
+    title: "Bet99 Partnership Concept | LegalXpress",
+    description:
+      "A concept proposal for Bet99: discounted LegalXpress legal help for account, winnings or payout disputes, with responsible-gaming safeguards. No live offer.",
+  },
   "/affiliates": {
     title: "Independent Professional Referral Network | LegalXpress",
     description:
-      "Matters outside our in-house practice areas are referred to independent licensed professionals, with no referral fees or commissions.",
+      "Matters outside our roster lawyers' practice areas are referred to independent licensed professionals, with no referral fees or commissions.",
   },
   "/price-match": {
     title: "Legal Fee Price Match Request | LegalXpress",
@@ -59,18 +79,18 @@ const ROUTE_META: Record<string, RouteMeta> = {
       "Have a written quote and have not retained a lawyer? Share the scope for our fixed price; no lawyer names required.",
   },
   "/about": {
-    title: "About LegalXpress | Ontario Law Practice",
+    title: "About LegalXpress | Legal Membership Company",
     description:
-      "LegalXpress is an Ontario law practice led by Shiv Kumar Passi, Lawyer (LSO No. 70089L), serving individuals and small businesses.",
+      "LegalXpress is a membership company giving individuals and small businesses access to licensed lawyers and their services at discounted member rates.",
   },
   "/contact": {
-    title: "Contact LegalXpress | Canadian Legal Services",
-    description: "Reach the LegalXpress team about corporate, contract, wills, notary or litigation matters in Canada.",
+    title: "Contact LegalXpress | Membership Support",
+    description: "Contact LegalXpress about memberships, member benefits and connecting with an independent roster lawyer.",
   },
   "/faq": {
     title: "Frequently Asked Questions | LegalXpress",
     description:
-      "Answers about consultations, pricing, memberships, affiliate referrals and how LegalXpress delivers Canadian legal services.",
+      "Answers about memberships, consultations, member pricing, independent affiliate referrals and access to roster lawyers through LegalXpress.",
   },
   "/blog": {
     title: "Canadian Legal Insights & Guides | LegalXpress Blog",
@@ -92,7 +112,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/terms": { title: "Terms of Service | LegalXpress", description: "The terms governing your use of LegalXpress services and website." },
   "/login": { title: "Sign In | LegalXpress", description: "Sign in to your LegalXpress client portal.", noindex: true },
   "/register": { title: "Create an Account | LegalXpress", description: "Create a LegalXpress client account.", noindex: true },
-  "/intake": { title: "Client Intake & Conflict Review | LegalXpress", description: "Request a membership or legal help and follow your confidential intake review with LegalXpress.", noindex: true },
+  "/intake": { title: "Membership Request | LegalXpress", description: "Request a membership or legal help from a roster lawyer and follow your confidential review with LegalXpress.", noindex: true },
 };
 
 const PRIVATE_PREFIXES = ["/portal", "/admin", "/lawyer-portal", "/checkout"];
@@ -100,7 +120,7 @@ const PRIVATE_PREFIXES = ["/portal", "/admin", "/lawyer-portal", "/checkout"];
 const DEFAULT_META: RouteMeta = {
   title: "Our Legal Team, One Membership With You In Mind | LegalXpress",
   description:
-    "Our legal team, one membership with you in mind. Ontario-licensed lawyer providing corporate, contract, wills and demand letter services, plus vetted affiliates — plans from $4.99/month.",
+    "Our legal team, one membership with you in mind. Membership access to licensed lawyers for corporate, contract, wills and demand letter services at discounted rates — plans from $4.99/month.",
 };
 
 

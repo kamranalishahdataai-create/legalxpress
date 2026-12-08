@@ -59,7 +59,7 @@ export default function Register() {
       const { data: { session } } = await supabase.auth.getSession();
       toast({
         title: session ? "Account created" : "Check your email",
-        description: session ? "Continue to your client intake. Membership and legal matters require a separate review." : "Confirm your email, then sign in to continue your intake. No membership or matter has been activated.",
+        description: session ? "Continue to your membership request. Legal matters require a separate review by a roster lawyer." : "Confirm your email, then sign in to continue your request. No membership or matter has been activated.",
       });
       navigate(session ? intakeRedirect : `/login?redirect=${encodeURIComponent(intakeRedirect)}`);
     }

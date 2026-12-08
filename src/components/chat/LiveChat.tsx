@@ -1,3 +1,4 @@
+import { fromPrice } from "@/lib/holidayPromotions";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +9,7 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { toast } from "@/hooks/use-toast";
 import { useFooterInView } from "@/hooks/useFooterInView";
+import { LiveLawyerPanel } from "./LiveLawyerPanel";
 
 interface Message {
   id: string;
@@ -38,6 +40,7 @@ export function LiveChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [mode, setMode] = useState<"ai" | "lawyer">("ai");
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showUpgrade, setShowUpgrade] = useState(false);
@@ -46,6 +49,16 @@ export function LiveChat() {
 
   const isFooterInView = useFooterInView();
   const bottomClass = isFooterInView ? "bottom-28" : "bottom-6";
+
+  // Returning from the emergency deposit card payment: reopen the lawyer
+  // tab so the pending request is verified and sent.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("lx_deposit_paid") && params.get("session_id")) {
+      setMode("lawyer");
+      setIsOpen(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -255,6 +268,13 @@ export function LiveChat() {
             </div>
           </div>
 
+          <div className="grid grid-cols-2 border-b border-border text-xs">
+            <button type="button" onClick={() => setMode("ai")} className={`py-2 ${mode === "ai" ? "bg-muted font-semibold" : "text-muted-foreground"}`}>Help assistant</button>
+            <button type="button" onClick={() => setMode("lawyer")} className={`py-2 ${mode === "lawyer" ? "bg-muted font-semibold" : "text-muted-foreground"}`}>Talk to a lawyer · 24/7</button>
+          </div>
+
+          {mode === "lawyer" ? <LiveLawyerPanel /> : (
+          <>
           {/* Messages */}
           <ScrollArea className="h-72 p-3" ref={scrollRef}>
             <div className="space-y-3">
@@ -311,7 +331,7 @@ export function LiveChat() {
                 <Crown className="h-4 w-4 text-secondary shrink-0" />
                 <div className="flex-1">
                   <p className="text-[10px] font-medium text-foreground">Talk to a Real Lawyer</p>
-                  <p className="text-[10px] text-muted-foreground">Member pricing from $4.99/month + HST · 12-month term</p>
+                  <p className="text-[10px] text-muted-foreground">Member pricing from {fromPrice("essential")}/month + HST · 12-month term</p>
                 </div>
                 <Button size="sm" className="bg-secondary hover:bg-secondary/90 text-[10px] h-7 px-2" asChild>
                   <Link to="/subscriptions/personal">
@@ -361,6 +381,8 @@ export function LiveChat() {
               Automated responses may be incomplete or wrong. They are not legal advice and do not create a lawyer-client relationship.
             </p>
           </div>
+          </>
+          )}
         </div>
       </div>
     </>

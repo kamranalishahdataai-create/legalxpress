@@ -18,7 +18,6 @@ export function StorylineDemo({ name, image, plan, steps, screens }: {
         <img src={image} alt={`Fictional customer ${name}`} loading="lazy" width={1024} height={768} className="w-full aspect-[4/3] object-cover rounded-lg" />
         <div className="flex items-start justify-between gap-4 border-b border-border py-5">
           <div><p className="font-display text-2xl">{name}</p><p className="text-sm text-muted-foreground mt-1">{plan}</p></div>
-          <div className="text-right shrink-0"><p className="text-3xl font-semibold text-partner">$0</p><p className="text-xs text-muted-foreground">Membership fee</p></div>
         </div>
         <p className="text-xs text-muted-foreground mt-3">Fictional customer · illustrative portrait · proposal only</p>
       </div>

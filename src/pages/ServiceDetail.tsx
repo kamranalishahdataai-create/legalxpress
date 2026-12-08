@@ -3,6 +3,8 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { servicesData } from "@/data/servicesData";
+import { MembershipAddOns } from "@/components/membership/MembershipExtensions";
+import { E2_MEMBERSHIP_PRICE_NOTE, EB5_MEMBERSHIP_NOTE } from "@/data/membershipExtensions";
 import { ArrowRight, Check, ArrowLeft, MessageCircleQuestion } from "lucide-react";
 import {
   Accordion,
@@ -64,6 +66,9 @@ export default function ServiceDetail() {
               <p className="text-lg text-muted-foreground font-body mb-8 leading-relaxed">
                 {service.description}
               </p><ProviderNotice /><PriceNotice className="mt-4 mb-8" />
+              {slug === "e2-visa" && <p className="font-semibold text-lg mb-5">{E2_MEMBERSHIP_PRICE_NOTE}</p>}
+              {slug === "eb5-visa" && <Button variant="outline" className="mb-5" asChild><a href="tel:+16472009104">{EB5_MEMBERSHIP_NOTE}</a></Button>}
+              {slug === "sred" && <Button variant="link" className="mb-5 px-0" asChild><Link to="/subscriptions#business-sred">View Business memberships</Link></Button>}
 
               <h2 className="font-display text-2xl font-bold text-foreground mb-6">
                 Service scope — confirmed in writing
@@ -95,6 +100,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Details */}
+      {(slug === "ila-certificate" || slug === "process-service") && <section className="py-8 bg-background"><div className="container gutter-x max-w-6xl"><MembershipAddOns /></div></section>}
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <h2 className="font-display text-3xl font-bold text-foreground mb-8 text-center">

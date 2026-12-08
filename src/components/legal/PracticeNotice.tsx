@@ -1,4 +1,4 @@
-import { PRICE_NOTICE, LAWYER_NOTICE, JURISDICTION_NOTICE } from "@/data/practiceTerms";
+import { PRICE_NOTICE, LAWYER_NOTICE, JURISDICTION_NOTICE, MEMBERSHIP_MODEL_NOTICE } from "@/data/practiceTerms";
 
 export function PriceNotice({ className = "" }: { className?: string }) {
   return <p className={`text-xs leading-relaxed text-muted-foreground ${className}`}>{PRICE_NOTICE}</p>;
@@ -10,5 +10,5 @@ export function ProviderNotice({ kind = "lawyer" }: { kind?: "lawyer" | "tool" |
 }
 
 export function PracticeNotice() {
-  return <div className="space-y-2 text-xs leading-relaxed"><p>LegalXpress is a law practice regulated by the Law Society of Ontario. Legal services are provided by Shiv Kumar Passi, Lawyer, LSO licence No. 70089L. Non-legal tools and referrals to independent professionals are identified separately; legal services remain our professional responsibility.</p><p>{JURISDICTION_NOTICE}</p><p>{PRICE_NOTICE}</p></div>;
+  return <div className="space-y-2 text-xs leading-relaxed"><p>{MEMBERSHIP_MODEL_NOTICE} Non-legal tools are identified separately.</p><p>{JURISDICTION_NOTICE}</p><p>{PRICE_NOTICE}</p></div>;
 }

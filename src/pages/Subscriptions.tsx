@@ -3,6 +3,11 @@ import { COMMUNITY_GOAL } from "@/data/practiceTerms";
 import { PriceNotice, ProviderNotice } from "@/components/legal/PracticeNotice";
 import { BILLING_SHORT, BILLING_NOTE } from "@/data/billingTerms";
 import { PROFESSIONAL_REPORTS_PER_MONTH } from "@/data/caseResearch";
+import { PERSONAL_PLAN_FEATURES as PF } from "@/data/personalPlans";
+import { EXECUTIVE_ADD_ON_DISCOUNT } from "@/data/membershipExtensions";
+import { BusinessMembershipExtensions, MembershipAddOns } from "@/components/membership/MembershipExtensions";
+import { planPrice, formatCad } from "@/lib/holidayPromotions";
+import { MembershipPrice } from "@/components/membership/MembershipPrice";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -34,71 +39,14 @@ import {
 } from "lucide-react";
 
 
+const cur = (k: string) => planPrice(k).current;
+const ESSENTIAL_PRICE = formatCad(cur("essential"));
+const mk = (arr: readonly string[]) => arr.map((text, i) => ({ icon: i === 0 && text.startsWith("Everything") ? Check : Percent, text, included: true }));
 const plans = {
-  essential: {
-    id: "essential",
-    title: "Essential",
-    subtitle: "Discounts on core legal services — perfect entry plan",
-    price: 4.99,
-    period: "month",
-    color: "secondary",
-    popular: false,
-    features: [
-      { icon: Percent, text: "Notary & commissioning: $10 member fee per document", included: true },
-      { icon: Percent, text: "Simple will: $100 member fee (published scope)", included: true },
-      { icon: Percent, text: "Ontario small claims pre-trial package: $999 member fee", included: true },
-      { icon: Percent, text: "Agreed separation / marriage contract: $999 member fee", included: true },
-      { icon: Percent, text: "Participating referral partners may offer a 15% courtesy discount on their own fees", included: true },
-      { icon: MessageSquare, text: "Email support", included: true },
-    ],
-  },
-  starter: {
-    id: "starter",
-    title: "Starter",
-    subtitle: "Essential legal tools to get you started",
-    price: 6.99,
-    period: "month",
-    color: "secondary",
-    popular: false,
-    features: [
-      { icon: Check, text: "Everything in Essential, plus:", included: true },
-      { icon: Brain, text: "1 case-law research report per month", included: true },
-      { icon: Download, text: "1 contract download/month (PDF or Word)", included: true },
-      { icon: Stamp, text: "e-Notary: $0 member fee; in-person: $10 per document", included: true },
-    ],
-  },
-  professional: {
-    id: "professional",
-    title: "Professional",
-    subtitle: "Member pricing and defined legal services",
-    price: 9.99,
-    period: "month",
-    color: "secondary",
-    popular: false,
-    features: [
-      { icon: Check, text: "Everything in Starter, plus:", included: true },
-      { icon: Brain, text: `${PROFESSIONAL_REPORTS_PER_MONTH} case-law research reports per month`, included: true },
-      { icon: Download, text: "5 contract downloads/month (PDF or Word)", included: true },
-      { icon: Stamp, text: "In-person and e-Notary: $0 member fee", included: true },
-      { icon: Heart, text: "Simple will: $0 member fee (published scope)", included: true },
-    ],
-  },
-  executive: {
-    id: "executive",
-    title: "Executive",
-    subtitle: "Additional services and member tools",
-    price: 14.99,
-    period: "month",
-    color: "primary",
-    popular: false,
-    features: [
-      { icon: Check, text: "Everything in Professional, plus:", included: true },
-      { icon: Brain, text: "5 case-law research reports per month", included: true },
-      { icon: Download, text: "Unlimited contract downloads (PDF or Word), fair use", included: true },
-      { icon: Percent, text: "50% off Complex Wills", included: true },
-      { icon: ScrollText, text: "Demand letters: $0 member fee, up to 3 per membership year", included: true },
-    ],
-  },
+  essential: { id: "essential", title: "Essential", subtitle: "Connect with a lawyer at member fees — entry plan", price: cur("essential"), period: "month", color: "secondary", popular: false, features: mk(PF.essential) },
+  starter: { id: "starter", title: "Starter", subtitle: "Adds small claims and marriage agreements", price: cur("starter"), period: "month", color: "secondary", popular: false, features: mk(PF.starter) },
+  professional: { id: "professional", title: "Professional", subtitle: "Unlimited case research and contract downloads", price: cur("professional"), period: "month", color: "secondary", popular: false, features: mk(PF.professional) },
+  executive: { id: "executive", title: "Executive", subtitle: "First-time discounts on extra services and affiliates", price: cur("executive"), period: "month", color: "primary", popular: false, features: mk(PF.executive) },
 };
 
 type PlanKey = keyof typeof plans;
@@ -113,20 +61,20 @@ const comparisonGroups: {
   {
     category: "Member fees for legal services — provided by a lawyer",
     rows: [
-      { feature: "Notary Services", values: { essential: "$10 per document", starter: "e-Notary $0; in-person $10", professional: "$0 member fee", executive: "$0 member fee" } },
-      { feature: "Simple Wills", values: { essential: "$100 member fee", starter: "$100 member fee", professional: "$0 member fee", executive: "$0 member fee" } },
-      { feature: "Complex Wills", values: { essential: false, starter: false, professional: false, executive: "50% off" } },
-      { feature: "Ontario small claims pre-trial package", values: { essential: "$999", starter: "$999", professional: "$999", executive: "$999" } },
-      { feature: "Agreed separation / marriage contract", values: { essential: "$999", starter: "$999", professional: "$999", executive: "$999" } },
-      { feature: "Demand letters", values: { essential: false, starter: false, professional: false, executive: "Up to 3 / year at $0 member fee" } },
-      { feature: "Courtesy discount on participating partners’ own fees", values: { essential: "15% off", starter: "15% off", professional: "15% off", executive: "15% off" } },
+      { feature: "Independent Legal Advice / Process Service add-ons", values: { essential: "Quoted separately", starter: "Quoted separately", professional: "Quoted separately", executive: `${EXECUTIVE_ADD_ON_DISCOUNT}% off` } },
+      { feature: "Notary Services", values: { essential: "$10 per document", starter: "$10 per document", professional: "$10 per document", executive: "$10 per document" } },
+      { feature: "Simple Wills", values: { essential: "$100 member fee", starter: "$100 member fee", professional: "$100 member fee", executive: "$100 member fee" } },
+      { feature: "Ontario small claims pre-trial package", values: { essential: false, starter: "$999", professional: "$999", executive: "$999" } },
+      { feature: "Agreed separation / marriage contract", values: { essential: false, starter: "$999", professional: "$999", executive: "$999" } },
+      { feature: "First-time discount on legal services outside the package", values: { essential: false, starter: false, professional: false, executive: "15% off" } },
+      { feature: "First-time client discount from participating affiliates", values: { essential: false, starter: false, professional: false, executive: "15% off" } },
     ],
   },
   {
     category: "AI & Document Tools",
     rows: [
-      { feature: "Case law research reports", values: { essential: false, starter: "1 / month", professional: `${PROFESSIONAL_REPORTS_PER_MONTH} / month`, executive: "5 / month" } },
-      { feature: "Contract downloads (PDF or Word), fair use", values: { essential: false, starter: "1 / month", professional: "5 / month", executive: "Unlimited" } },
+      { feature: "Case Law Research Tool reports", values: { essential: false, starter: false, professional: "Unlimited, fair use", executive: "Unlimited, fair use" } },
+      { feature: "Contract Library downloads (PDF or Word)", values: { essential: false, starter: false, professional: "Unlimited, fair use", executive: "Unlimited, fair use" } },
     ],
   },
   {
@@ -144,7 +92,7 @@ const corporatePackages = {
     title: "Business Starter",
     shortTitle: "Starter",
     focus: "Sole Proprietors",
-    price: 29,
+    price: cur("corporate-starter"),
     icon: Store,
     blurb: "For freelancers and sole proprietors.",
   },
@@ -153,7 +101,7 @@ const corporatePackages = {
     title: "Corporate Package A",
     shortTitle: "Package A",
     focus: "Business Formation",
-    price: 99,
+    price: cur("corporate-a"),
     icon: Building2,
     blurb: "For new and growing businesses that need their legal foundation in order.",
   },
@@ -162,7 +110,7 @@ const corporatePackages = {
     title: "Corporate Package B",
     shortTitle: "Package B",
     focus: "Procurement Law",
-    price: 499,
+    price: cur("corporate-b"),
     icon: ShoppingCart,
     blurb: "For contractors bidding on and managing government work.",
   },
@@ -171,7 +119,7 @@ const corporatePackages = {
     title: "Corporate Package C",
     shortTitle: "Package C",
     focus: "Litigation & Disputes",
-    price: 999,
+    price: cur("corporate-c"),
     icon: Scale,
     blurb: "For businesses in, or heading toward, a commercial dispute.",
   },
@@ -514,6 +462,8 @@ export default function Subscriptions() {
               </div>
 
               <p className="text-sm text-muted-foreground font-body text-center mt-6">{BILLING_NOTE}</p>
+              <BusinessMembershipExtensions />
+              <MembershipAddOns />
             </div>
 
             {/* Community pricing note */}
@@ -602,8 +552,7 @@ export default function Subscriptions() {
 
                 <PriceNotice className="mb-4" /><ProviderNotice /><div className="mb-8 pb-6 border-b border-border">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-5xl font-bold text-foreground">${plan.price}</span>
-                    <span className="text-muted-foreground font-body">/month</span>
+                    <MembershipPrice plan={plan.id} priceClassName="text-5xl" suffix="/month" />
                   </div>
                 </div>
 
@@ -671,7 +620,7 @@ export default function Subscriptions() {
                 Is Essential right for you?
               </h2>
               <p className="text-muted-foreground font-body max-w-2xl mx-auto">
-                At $4.99/month, Essential is built for people who need occasional legal help and want real savings without a large upfront commitment.
+                At {ESSENTIAL_PRICE}/month, Essential is built for people who need occasional legal help and want real savings without a large upfront commitment.
               </p>
             </div>
 
@@ -686,11 +635,11 @@ export default function Subscriptions() {
                 </div>
                 <ul className="space-y-4">
                   {[
-                    "Published member fees for notary, simple wills, small claims pre-trial work and agreed separation/marriage contracts",
-                    "Participating professionals may offer their own courtesy discount; referrals are independent",
-                    "Low monthly cost: $4.99 + HST, billed monthly for 12 months",
+                    "Published member fees for notary and simple wills",
+                    "Connect with a lawyer who provides the services you need",
+                    `Low monthly cost: ${ESSENTIAL_PRICE} + HST, billed monthly for 12 months`,
                     "Billed monthly — no large upfront payment",
-                    "Legal services provided by Shiv Kumar Passi, Lawyer (LSO No. 70089L)",
+                    "Legal services provided by licensed roster lawyers",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <Check className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
@@ -710,10 +659,10 @@ export default function Subscriptions() {
                 </div>
                 <ul className="space-y-4">
                   {[
-                    "Does not include free contract downloads or case-law research reports (available in Starter and above)",
+                    "Does not include small claims or separation / marriage contract services (Starter and above), or unlimited research and contract downloads (Professional and above)",
                     "Discounts apply to eligible services only; some complex matters may still require separate quotes",
                     "12-month commitment billed monthly — best for those who expect at least one legal service per year",
-                    "Notary fee: $10 + HST per document on Essential; $0 member fees on higher plans are stated separately",
+                    "Notary fee: $10 + HST per document",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <XCircle className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
@@ -731,7 +680,7 @@ export default function Subscriptions() {
                 <h3 className="font-display text-xl font-bold text-foreground">Example of member fees</h3>
               </div>
               <p className="text-muted-foreground font-body mb-6">
-                A simple will ($100 member fee) and one notarization ($10 member fee) cost $110 + HST in legal-service fees. The Essential membership costs $59.88 + HST over its 12-month term. Filing fees and disbursements are extra. No comparison to unconfirmed standard prices is made.
+                A simple will ($100 member fee) and one notarization ($10 member fee) cost $110 + HST in legal-service fees. The Essential membership costs {formatCad(Math.round(cur("essential") * 1200) / 100)} + HST over its 12-month term. Filing fees and disbursements are extra. No comparison to unconfirmed standard prices is made.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button
@@ -741,7 +690,7 @@ export default function Subscriptions() {
                 >
                   <Link to="/checkout?plan=essential">
                     <Zap className="mr-2 h-4 w-4" />
-                    Get Essential for $4.99/mo
+                    Get Essential for {ESSENTIAL_PRICE}/mo
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
@@ -752,6 +701,8 @@ export default function Subscriptions() {
           </div>
         </section>
       )}
+
+      <section className="py-10 bg-background"><div className="container gutter-x max-w-6xl"><MembershipAddOns /></div></section>
 
       {/* What the membership does and does not cover */}
       <section className="py-10 bg-background">

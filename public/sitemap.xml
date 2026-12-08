@@ -46,6 +46,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://modern-legal-spark.lovable.app/partnerships/rogers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://modern-legal-spark.lovable.app/partnerships/bell</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://modern-legal-spark.lovable.app/partnerships/telus</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://modern-legal-spark.lovable.app/partnerships/bet99</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://modern-legal-spark.lovable.app/price-match</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

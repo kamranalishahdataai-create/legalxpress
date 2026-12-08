@@ -1,8 +1,63 @@
+import { HolidayCheckoutNote } from "@/components/membership/HolidayCheckoutNote";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Check, FileSearch, Phone } from "lucide-react";
+import { Check, FileSearch, LogIn } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { useMembership } from "@/hooks/useMembership";
+import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+
+const MEMBER_PACK_PRICE_ID = "research_pack_member";
+const STANDARD_PACK_PRICE_ID = "research_pack_standard";
+
+function ResearchPackButtons() {
+  const { user, loading: authLoading } = useAuth();
+  const { isMember, loading: membershipLoading } = useMembership();
+  const [selected, setSelected] = useState<string | null>(null);
+  const returnUrl = `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`;
+
+  if (authLoading || membershipLoading) return null;
+
+  if (selected) {
+    return (
+      <div className="space-y-3">
+        <StripeEmbeddedCheckout
+          priceId={selected}
+          quantity={1}
+          customerEmail={user?.email ?? undefined}
+          userId={user?.id}
+          returnUrl={returnUrl}
+        />
+        <Button variant="ghost" className="w-full" onClick={() => setSelected(null)}>Choose a different price</Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      {isMember && user ? (
+        <Button className="w-full" onClick={() => setSelected(MEMBER_PACK_PRICE_ID)}>
+          Member price — ${RESEARCH_PACK.memberPrice.toFixed(2)} + HST
+        </Button>
+      ) : (
+        <p className="text-xs text-muted-foreground">
+          Have a membership? <Link to={`/login?redirect=${encodeURIComponent("/checkout/case-analysis")}`} className="underline">Sign in</Link> to pay the member price.
+        </p>
+      )}
+      <Button variant={isMember && user ? "outline" : "default"} className="w-full" onClick={() => setSelected(STANDARD_PACK_PRICE_ID)}>
+        Standard price — ${RESEARCH_PACK.standardPrice.toFixed(2)} + HST
+      </Button>
+      {!user && (
+        <Button variant="outline" className="w-full" asChild>
+          <Link to={`/login?redirect=${encodeURIComponent("/checkout/case-analysis")}`}><LogIn className="h-4 w-4 mr-2" /> Sign in for member pricing</Link>
+        </Button>
+      )}
+    </div>
+  );
+}
 import { ResearchDisclosures } from "@/components/case-analysis/ResearchDisclosures";
 import { PACK_COPY, PACK_TERMS_SHORT, RESEARCH_PACK, RESEARCH_TOOL_NAME } from "@/data/caseResearch";
 
@@ -32,6 +87,7 @@ const CaseAnalysisCheckout = () => (
               <div className="space-y-1">
                 <div className="flex justify-between"><span className="text-muted-foreground">Standard price</span><span className="font-display text-xl font-bold">${RESEARCH_PACK.standardPrice.toFixed(2)} + HST</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">Member price</span><span className="font-display text-xl font-bold">${RESEARCH_PACK.memberPrice.toFixed(2)} + HST</span></div>
+                <HolidayCheckoutNote />
                 <p className="text-xs text-muted-foreground">Member price requires an active membership at the time of purchase.</p>
               </div>
               <Separator />
@@ -43,11 +99,11 @@ const CaseAnalysisCheckout = () => (
           </Card>
           <Card className="h-fit">
             <CardHeader>
-              <CardTitle className="font-display">Online payment is not active yet</CardTitle>
-              <CardDescription>We don't collect card details on this page. To buy a pack now, please call us.</CardDescription>
+              <CardTitle className="font-display">Buy your pack</CardTitle>
+              <CardDescription>Secure card payment. Choose the member price if you have an active membership.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Button className="w-full" asChild><a href="tel:+16472009104"><Phone className="h-4 w-4 mr-2" />(647) 200-9104</a></Button>
+              <ResearchPackButtons />
               <Button variant="outline" className="w-full" asChild><a href="/case-analysis/preview">See a sample report</a></Button>
             </CardContent>
           </Card>

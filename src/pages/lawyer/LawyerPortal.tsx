@@ -6,12 +6,14 @@ import { Layout } from "@/components/layout/Layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Calendar, Briefcase, FileText, TrendingUp, UserCog } from "lucide-react";
+import { Radio, Calendar, Briefcase, FileText, TrendingUp, UserCog, Wallet } from "lucide-react";
 import { LawyerProfile } from "@/components/lawyer/LawyerProfile";
 import { LawyerCalendar } from "@/components/lawyer/LawyerCalendar";
 import { LawyerCases } from "@/components/lawyer/LawyerCases";
 import { LawyerReports } from "@/components/lawyer/LawyerReports";
 import { LawyerStats } from "@/components/lawyer/LawyerStats";
+import { PrepaidRequests } from "@/components/lawyer/PrepaidRequests";
+import { LiveConsultQueue } from "@/components/lawyer/LiveConsultQueue";
 
 export default function LawyerPortal() {
   const { user, loading: authLoading } = useAuth();
@@ -58,8 +60,16 @@ export default function LawyerPortal() {
           </p>
         </div>
 
-        <Tabs defaultValue="calendar" className="space-y-6">
+        <Tabs defaultValue="live" className="space-y-6">
           <TabsList className="w-full sm:w-auto">
+            <TabsTrigger value="live" className="flex items-center gap-2">
+              <Radio className="h-4 w-4" />
+              <span>Live requests</span>
+            </TabsTrigger>
+            <TabsTrigger value="prepaid" className="flex items-center gap-2">
+              <Wallet className="h-4 w-4" />
+              <span className="hidden sm:inline">Prepaid</span>
+            </TabsTrigger>
             <TabsTrigger value="calendar" className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
               <span>Calendar</span>
@@ -81,6 +91,14 @@ export default function LawyerPortal() {
               <span>Profile</span>
             </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="live">
+            <LiveConsultQueue lawyerId={lawyer.id} />
+          </TabsContent>
+
+          <TabsContent value="prepaid">
+            <PrepaidRequests />
+          </TabsContent>
 
           <TabsContent value="calendar">
             <LawyerCalendar lawyerId={lawyer.id} />

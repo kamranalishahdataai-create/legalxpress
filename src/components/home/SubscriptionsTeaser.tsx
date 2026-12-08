@@ -2,10 +2,13 @@ import { PriceNotice, ProviderNotice } from "@/components/legal/PracticeNotice";
 import { LegalDisclaimer } from "@/components/legal/LegalDisclaimer";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Building2, ShoppingCart, Scale, Check, ArrowRight, Store, Landmark } from "lucide-react";
+import { Building2, ShoppingCart, Scale, Check, ArrowRight, Store, Landmark, FlaskConical, Globe } from "lucide-react";
 import { corporateAllowances, corporateInclusions, corporateAddOns, bankPartnerOffer } from "@/data/corporateMembership";
 import { BILLING_SHORT, BILLING_NOTE } from "@/data/billingTerms";
 import { PROFESSIONAL_REPORTS_PER_MONTH } from "@/data/caseResearch";
+import { PERSONAL_PLAN_FEATURES as PF } from "@/data/personalPlans";
+import { MembershipPrice } from "@/components/membership/MembershipPrice";
+import { BusinessMembershipExtensions, MembershipAddOns } from "@/components/membership/MembershipExtensions";
 
 const corporatePackages = [
   {
@@ -70,41 +73,25 @@ const plans = [
     name: "Essential",
     price: "$4.99",
     highlight: false,
-    features: [
-      "Notary: $10 member fee per document",
-      "Simple will: $100 member fee",
-      "Small claims pre-trial / agreed marriage contract: $999 member fee",
-    ],
+    features: [...PF.essential],
   },
   {
     name: "Starter",
     price: "$6.99",
     highlight: false,
-    features: [
-      "Everything in Essential",
-      "1 research report / month",
-      "e-Notary: $0 member fee",
-    ],
+    features: [...PF.starter],
   },
   {
     name: "Professional",
     price: "$9.99",
     highlight: false,
-    features: [
-      "Everything in Starter",
-      `${PROFESSIONAL_REPORTS_PER_MONTH} case-law research reports per month`,
-      "5 contract downloads/month + simple will at $0 member fee",
-    ],
+    features: [...PF.professional],
   },
   {
     name: "Executive",
     price: "$14.99",
     highlight: false,
-    features: [
-      "Everything in Professional",
-      "5 case-law research reports per month",
-      "Complex wills: 50% off quoted fee + 3 demand letters/year at $0 member fee",
-    ],
+    features: [...PF.executive],
   },
 ];
 
@@ -120,7 +107,7 @@ export function SubscriptionsTeaser() {
             Plans That Grow With You
           </h2>
           <p className="text-muted-foreground font-body">
-            Participating referral partners may offer a 15% courtesy discount on their own fees. Every plan is a 12-month membership billed monthly.
+            Every plan connects you with a lawyer who provides the services you need. Every plan is a 12-month membership billed monthly.
           </p>
         </div>
 
@@ -142,8 +129,7 @@ export function SubscriptionsTeaser() {
               )}
               <h3 className="font-display text-lg font-bold text-foreground mb-1">{plan.name}</h3>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-3xl font-display font-bold text-foreground">{plan.price}</span>
-                <span className="text-sm text-muted-foreground font-body">/mo</span>
+                <MembershipPrice plan={plan.name.toLowerCase()} suffix="/mo" />
               </div>
               <p className="text-xs text-muted-foreground font-body mb-4">{BILLING_SHORT} · + HST</p><PriceNotice className="mb-4" />
               <ul className="space-y-2 mb-5 flex-1">
@@ -199,8 +185,7 @@ export function SubscriptionsTeaser() {
                 <p className="font-display text-xl font-semibold text-foreground mb-2">{pkg.title}</p>
                 <div className="flex items-baseline gap-1 mb-1">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground font-body">from</span>
-                  <span className="text-3xl font-display font-bold text-foreground">{pkg.price}</span>
-                  <span className="text-sm text-muted-foreground font-body">{pkg.period}</span>
+                  <MembershipPrice plan={pkg.id} suffix={pkg.period} />
                 </div>
                 <p className="text-xs text-muted-foreground font-body mb-3">{BILLING_SHORT} · + HST</p><PriceNotice className="mb-4" />
                 <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4">{pkg.description}</p><ProviderNotice />
@@ -233,6 +218,9 @@ export function SubscriptionsTeaser() {
           </div>
 
           <p className="text-sm text-muted-foreground font-body text-center mt-5">{BILLING_NOTE}</p>
+
+          <BusinessMembershipExtensions />
+          <MembershipAddOns />
 
           <div className="mt-10 grid lg:grid-cols-3 gap-5">
             <div className="lg:col-span-2 bg-card border border-border rounded-lg p-6">

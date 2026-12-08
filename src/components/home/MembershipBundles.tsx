@@ -1,7 +1,9 @@
 import { PriceNotice, ProviderNotice } from "@/components/legal/PracticeNotice";
 import { BILLING_SHORT } from "@/data/billingTerms";
 import { PROFESSIONAL_REPORTS_PER_MONTH } from "@/data/caseResearch";
+import { PERSONAL_PLAN_FEATURES as PF } from "@/data/personalPlans";
 import { Link } from "react-router-dom";
+import { MembershipPrice } from "@/components/membership/MembershipPrice";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Check, Package, ArrowRight, Sparkles } from "lucide-react";
@@ -14,14 +16,7 @@ const bundles = [
     price: "$4.99",
     period: "/mo · 12-month term",
     savings: "New",
-    features: [
-      "Notary: $10 member fee per document",
-      "Simple will: $100 member fee",
-      "Ontario small claims pre-trial package: $999 member fee",
-      "Agreed separation / marriage contract: $999 member fee",
-      "15% courtesy discount on participating referral partners’ own fees",
-      "Email support",
-    ],
+    features: [...PF.essential],
     popular: false,
     href: "/checkout?bundle=essential",
     cta: "Get Started",
@@ -33,12 +28,7 @@ const bundles = [
     price: "$6.99",
     period: "/mo · 12-month term",
     savings: "Save 15%",
-    features: [
-      "Everything in Essential, plus:",
-      "1 case-law research report per month",
-      "1 contract download per month (PDF or Word)",
-      "e-Notary: $0 member fee",
-    ],
+    features: [...PF.starter],
     popular: false,
     href: "/checkout?bundle=starter",
     cta: "Get Started",
@@ -50,13 +40,7 @@ const bundles = [
     price: "$9.99",
     period: "/mo · 12-month term",
     savings: "Save 25%",
-    features: [
-      "Everything in Starter, plus:",
-      `${PROFESSIONAL_REPORTS_PER_MONTH} case-law research reports per month`,
-      "5 contract downloads per month (PDF or Word)",
-      "In-person and e-Notary: $0 member fee",
-      "Simple will: $0 member fee",
-    ],
+    features: [...PF.professional],
     popular: false,
     href: "/checkout?bundle=professional",
     cta: "Get Started",
@@ -68,13 +52,7 @@ const bundles = [
     price: "$14.99",
     period: "/mo · 12-month term",
     savings: "Save 35%",
-    features: [
-      "Everything in Professional, plus:",
-      "5 case-law research reports per month",
-      "Unlimited contract downloads (PDF or Word), fair use",
-      "50% off Complex Wills",
-      "Demand letters: $0 member fee, up to 3/year",
-    ],
+    features: [...PF.executive],
     popular: false,
     href: "/checkout?bundle=business",
     cta: "Get Started",
@@ -133,12 +111,7 @@ export function MembershipBundles() {
               {/* Pricing */}
               <div className="mb-6">
                 <div className="flex items-baseline gap-1">
-                  <span className="font-display text-4xl font-bold text-foreground">
-                    {bundle.price}
-                  </span>
-                  <span className="text-muted-foreground font-body">
-                    {bundle.period}
-                  </span>
+                  <MembershipPrice plan={bundle.id === "business" ? "executive" : bundle.id} priceClassName="text-4xl" suffix={bundle.period} />
                 </div>
                 <PriceNotice className="mt-4" /><ProviderNotice />
               </div>

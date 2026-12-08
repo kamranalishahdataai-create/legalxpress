@@ -239,7 +239,7 @@ export default function Affiliates() {
             Referral Network
           </h1>
           <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto font-body">
-            Independent lawyers, paralegals, accountants and mortgage agents for matters outside our practice. Any retainer, fees, advice and work are between you and the professional.
+            Independent lawyers, paralegals, accountants and mortgage agents for matters outside our roster lawyers' practice areas. Any retainer, fees, advice and work are between you and the professional.
           </p>
         </div>
       </section>
@@ -259,7 +259,7 @@ export default function Affiliates() {
               How a referral works
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-body">
-              We confirm whether a matter is outside our practice and run a conflicts check before making an introduction.
+              We review the available independent referral options. The professional you choose conducts their own conflict check and confirms whether they can act for you.
             </p>
           </div>
 
@@ -354,7 +354,7 @@ export default function Affiliates() {
                 <FinderSteps
                   steps={[
                     { label: "Submit Request", desc: "Fill out the form with your details" },
-                    { label: "Practice review", desc: "We confirm the referral options", icon: <Bot className="h-4 w-4 text-secondary" /> },
+                    { label: "Referral review", desc: "We confirm the referral options", icon: <Bot className="h-4 w-4 text-secondary" /> },
                     { label: "Get Connected", desc: "Receive professional contact details", icon: <Sparkles className="h-4 w-4 text-secondary" /> },
                   ]}
                 />
@@ -393,7 +393,7 @@ export default function Affiliates() {
                 <FinderSteps
                   steps={[
                     { label: "Submit Request", desc: "Fill out the form with your details" },
-                    { label: "Practice review", desc: "We confirm the referral options", icon: <Bot className="h-4 w-4 text-secondary" /> },
+                    { label: "Referral review", desc: "We confirm the referral options", icon: <Bot className="h-4 w-4 text-secondary" /> },
                     { label: "Get Connected", desc: "Discuss independent professionals", icon: <Sparkles className="h-4 w-4 text-secondary" /> },
                   ]}
                 />
@@ -432,7 +432,7 @@ export default function Affiliates() {
                 <FinderSteps
                   steps={[
                     { label: "Submit Request", desc: "Fill out the form with your details" },
-                    { label: "Practice review", desc: "We confirm the referral options", icon: <Bot className="h-4 w-4 text-secondary" /> },
+                    { label: "Referral review", desc: "We confirm the referral options", icon: <Bot className="h-4 w-4 text-secondary" /> },
                     { label: "Get Connected", desc: "Discuss independent professionals", icon: <Sparkles className="h-4 w-4 text-secondary" /> },
                   ]}
                 />

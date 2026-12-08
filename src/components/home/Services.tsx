@@ -72,14 +72,14 @@ export function Services() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary mb-4">
             <Scale className="h-4 w-4" />
-            <span className="text-sm font-medium font-body">Our Practice Areas</span>
+            <span className="text-sm font-medium font-body">Member Service Areas</span>
           </div>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
             Comprehensive Legal Services
           </h2>
           <p className="text-lg text-muted-foreground font-body">
-            From startup incorporations to complex litigation, we provide end-to-end 
-            legal services under Ontario licensing.
+            From startup incorporations to complex litigation, membership connects you
+            with independent roster lawyers who provide legal services under their own licences.
           </p>
         </div>
 

@@ -10,7 +10,7 @@ const About = () => {
             About LegalXpress
           </h1>
           <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto font-body">
-            An Ontario law practice led by Shiv Kumar Passi, Lawyer, LSO No. 70089L — membership-based legal services with a written scope and published prices.
+            A membership company that gives you access to licensed lawyers and their services at discounted member rates — with a written scope and published prices.
           </p>
         </div>
       </section>

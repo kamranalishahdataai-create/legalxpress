@@ -206,7 +206,7 @@ export function ExplainerVideoPopup() {
                 </Button>
                 <div className="hidden sm:block">
                   <p className="text-sm font-medium text-foreground">Discover Modern Legal Solutions</p>
-                  <p className="text-xs text-muted-foreground">Ontario-licensed lawyer · LSO No. 70089L</p>
+                  <p className="text-xs text-muted-foreground">Ontario-licensed roster lawyers</p>
                 </div>
               </div>
               <Button 

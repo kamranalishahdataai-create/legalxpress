@@ -13,7 +13,7 @@ export function LegalDisclaimer({context, variant="full", className=""}: LegalDi
     <div className="flex items-start gap-3"><AlertTriangle className="h-5 w-5 shrink-0 text-secondary mt-0.5" /><div className="space-y-3">
       <h2 className="font-display text-base font-semibold text-foreground">{notice.title}</h2>
       <p className="text-sm leading-relaxed text-muted-foreground">{notice.text}</p>
-      {context === "membership" && <p className="text-sm text-muted-foreground">Legal services provided by Shiv Kumar Passi, Lawyer (LSO No. 70089L), are our professional responsibility. The Contract Library and automated tools are not legal advice. Referral partners are independent and responsible for their own work.</p>}
+      {context === "membership" && <p className="text-sm text-muted-foreground">LegalXpress is a membership company, not a law firm. Legal services are provided by independent licensed lawyers on our roster, who are responsible for their own work. The Contract Library and automated tools are not legal advice. Referral partners are independent and responsible for their own work.</p>}
       <p className="text-xs text-muted-foreground">For advice about your matter, <a href="/book" className="text-secondary underline underline-offset-2">book a consultation with a lawyer</a>.</p>
     </div></div>
   </aside>;

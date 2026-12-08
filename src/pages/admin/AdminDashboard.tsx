@@ -283,7 +283,7 @@ export default function AdminDashboard() {
           {/* Main Content Tabs */}
           <Tabs defaultValue="analytics" className="w-full">
             <TabsList className="w-full mb-8">
-              <TabsTrigger value="intake" className="flex items-center gap-2"><Users className="h-4 w-4" /><span>Client intake</span></TabsTrigger>
+              <TabsTrigger value="intake" className="flex items-center gap-2"><Users className="h-4 w-4" /><span>Member requests</span></TabsTrigger>
               <TabsTrigger value="analytics" className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4" />
                 <span>Analytics</span>

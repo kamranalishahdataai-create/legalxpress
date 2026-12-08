@@ -3,28 +3,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { 
-  FileText, Heart, ArrowRight,
-  Globe, ChevronDown, ShieldCheck, Landmark, Send, FlaskConical
+  ArrowRight, ChevronDown, ShieldCheck, Landmark, Send
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EXECUTIVE_ADD_ON_DISCOUNT } from "@/data/membershipExtensions";
 
 const categories = [
-  {
-    icon: FlaskConical,
-    title: "SR&ED & Innovation",
-    description: "Legal support for SR&ED tax credit claims, IP ownership & CRA reviews",
-    services: [
-      { title: "SR&ED Tax Credit Support", href: "/services/sred", icon: FlaskConical },
-    ],
-  },
-  {
-    icon: FileText,
-    title: "Contracts & Templates",
-    description: "Non-legal template tool; not personalised legal advice.",
-    services: [
-      { title: "Contract Library", href: "/contracts", icon: FileText },
-    ],
-  },
   {
     icon: Landmark,
     title: "Escrow Agent",
@@ -34,20 +18,10 @@ const categories = [
     ],
   },
   {
-    icon: Globe,
-    title: "US business immigration support",
-    description: "Canadian-law transaction support only; US filings and advice require independent US-licensed counsel.",
+    icon: ShieldCheck,
+    title: "Add-ons for any plan",
+    description: `Add independent legal advice or process service to any personal or business membership. Purchase Executive for ${EXECUTIVE_ADD_ON_DISCOUNT}% off these add-ons; fees and scope are confirmed before work begins.`,
     services: [
-      { title: "E2 Investor Visa", href: "/services/e2-visa", icon: Globe },
-      { title: "EB-5 Investor Visa", href: "/services/eb5-visa", icon: Globe },
-    ],
-  },
-  {
-    icon: Heart,
-    title: "Personal Legal",
-    description: "Simple divorce, independent legal advice & process service",
-    services: [
-      { title: "Simple Divorce", href: "/services/divorce", icon: Heart },
       { title: "Independent Legal Advice Certificate", href: "/services/ila-certificate", icon: ShieldCheck },
       { title: "Process Service", href: "/services/process-service", icon: Send },
     ],
@@ -72,7 +46,7 @@ export function ServicesTeaser() {
             Legal Solutions, Simplified
           </h2>
           <p className="text-muted-foreground font-body">
-            Legal support for your personal needs, innovation, and next steps.
+            Services provided by roster lawyers, plus add-ons you can attach to any membership.
           </p>
         </div>
 
@@ -115,7 +89,7 @@ export function ServicesTeaser() {
                   />
                 </Button>
 
-                <div className="px-6 pb-4"><ProviderNotice kind={cat.title === "Contracts & Templates" ? "tool" : "lawyer"} /></div>
+                <div className="px-6 pb-4"><ProviderNotice kind="lawyer" /></div>
                 {/* Expanded Services */}
                 <div
                   className={cn(
